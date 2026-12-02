@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinAI 모닝 브리핑 · 2026-12-02</title>
+<meta name="description" content="AI 에이전트가 이체·여신·AML로…규칙과 성과가 함께 나옴">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FinAI 모닝 브리핑 · 2026년 12월 2일 (수)">
+<meta property="og:description" content="AI 에이전트가 이체·여신·AML로…규칙과 성과가 함께 나옴">
+<meta property="og:image" content="https://jyp9310-create.github.io/finai-brief/2026-12-02/card.png">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://jyp9310-create.github.io/finai-brief/2026-12-02/"><style>
+:root {
+  --bg: #f5f6fa; --surface: #ffffff; --surface-2: #f0f2f8; --text: #171b26; --muted: #5f6678;
+  --border: #e2e5ee; --ai: #4f46e5; --ai-soft: #eef0ff; --fin: #0a8a66; --fin-soft: #e6f6f0; --au: #c2410c; --au-soft: #fff1e8;
+  --me: #9a5b00; --me-bg: #fff8e8; --me-border: #f2b23a; --mark: #ffe28a; --pick: #d97706;
+  --shadow: 0 1px 2px rgba(16,24,40,.05), 0 6px 20px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1016; --surface: #151a23; --surface-2: #1c2330; --text: #e9ecf3; --muted: #9ba3b4;
+    --border: #283041; --ai: #9496ff; --ai-soft: #222546; --fin: #3fd3a8; --fin-soft: #10302a;
+    --au: #fb923c; --au-soft: #3a2214;
+    --me: #fcc54a; --me-bg: #29220f; --me-border: #a77a1e; --mark: #6a5312; --pick: #fbbf24;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1016; --surface: #151a23; --surface-2: #1c2330; --text: #e9ecf3; --muted: #9ba3b4;
+  --border: #283041; --ai: #9496ff; --ai-soft: #222546; --fin: #3fd3a8; --fin-soft: #10302a;
+  --au: #fb923c; --au-soft: #3a2214;
+  --me: #fcc54a; --me-bg: #29220f; --me-border: #a77a1e; --mark: #6a5312; --pick: #fbbf24; --shadow: none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Noto Sans KR", "Segoe UI", sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+a { color: inherit; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 28px 16px 56px; }
+
+/* header */
+.masthead { padding: 4px 2px 18px; }
+.brand { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
+.date { font-size: 14px; color: var(--muted); margin-top: 2px; }
+h1 { font-size: 27px; line-height: 1.35; margin: 14px 0 10px; letter-spacing: -.01em; }
+.overview { color: var(--muted); margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+.actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.btn { font-size: 14px; font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 10px; background: var(--text); color: var(--bg); }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+/* pick + toc */
+.pick { display: block; text-decoration: none; margin: 20px 0 12px; padding: 14px 16px; border-radius: 14px;
+  background: var(--me-bg); border: 1px solid var(--me-border); }
+.pick .label { font-size: 12.5px; font-weight: 800; color: var(--me); letter-spacing: .03em; }
+.pick .t { font-weight: 700; font-size: 17px; margin-top: 2px; }
+.pick .r { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.toc { list-style: none; margin: 0 0 8px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.toc li { display: flex; gap: 10px; padding: 5px 0; font-size: 14.5px; }
+.toc li + li { border-top: 1px dashed var(--border); }
+.toc a { text-decoration: none; }
+.toc .n { flex: none; width: 22px; height: 22px; border-radius: 6px; font-size: 12px; font-weight: 800; display: grid; place-items: center; color: #fff; }
+.toc .n.ai { background: var(--ai); } .toc .n.finance { background: var(--fin); } .toc .n.au { background: var(--au); }
+
+/* sections */
+.section-head { display: flex; align-items: baseline; gap: 10px; margin: 34px 2px 12px; }
+.section-head h2 { font-size: 19px; margin: 0; }
+.section-head .bar { flex: 1; height: 2px; background: var(--accent); opacity: .35; border-radius: 2px; }
+.section.ai { --accent: var(--ai); --accent-soft: var(--ai-soft); }
+.section.finance { --accent: var(--fin); --accent-soft: var(--fin-soft); }
+.section.au { --accent: var(--au); --accent-soft: var(--au-soft); }
+
+/* cards */
+.card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 18px 18px 14px; margin-bottom: 14px; box-shadow: var(--shadow); break-inside: avoid; }
+.card.is-pick { border-color: var(--me-border); }
+.ribbon { position: absolute; top: -10px; right: 14px; font-size: 12px; font-weight: 800; padding: 3px 10px;
+  border-radius: 999px; background: var(--pick); color: #fff; }
+.card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-size: 13px; color: var(--muted); }
+.num { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-weight: 800;
+  font-size: 14px; color: #fff; background: var(--accent); }
+.org { font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; }
+.tag { color: var(--muted); }
+.card h3 { font-size: 19px; line-height: 1.4; margin: 10px 0 2px; }
+.card h3 a { text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.orig { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.summary { margin: 0 0 10px; }
+.points { list-style: none; padding: 0; margin: 0 0 12px; }
+.points li { position: relative; padding-left: 18px; margin: 4px 0; font-size: 15px; }
+.points li::before { content: ""; position: absolute; left: 3px; top: .72em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+.why { font-size: 14.5px; background: var(--surface-2); border-radius: 10px; padding: 9px 12px; margin: 0 0 12px; }
+.why b { color: var(--accent); }
+.me { border: 1.5px solid var(--me-border); background: var(--me-bg); border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; }
+.me-head { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 800; color: var(--me); }
+.dots { letter-spacing: 2px; font-size: 12px; }
+.me-point { font-weight: 700; font-size: 16px; margin: 6px 0 6px; }
+.me-point span { background: linear-gradient(transparent 58%, var(--mark) 58%); }
+.me ul { margin: 0; padding: 0; list-style: none; }
+.me li { font-size: 14.5px; padding-left: 20px; position: relative; margin: 3px 0; }
+.me li::before { content: "↳"; position: absolute; left: 2px; color: var(--me); font-weight: 700; }
+.skills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.skill { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--me-border); }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+.links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+
+/* closing */
+.closing { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-top: 30px; break-inside: avoid; }
+.closing h2 { font-size: 17px; margin: 0 0 6px; }
+.closing section + section { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border); }
+.closing p { margin: 0; }
+.todo { list-style: none; padding: 0; margin: 0; }
+.todo li { padding-left: 26px; position: relative; margin: 6px 0; }
+.todo li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--fin); }
+.term { font-weight: 800; color: var(--ai); }
+.watch { list-style: none; padding: 0; margin: 0; }
+.watch li { display: flex; gap: 10px; margin: 4px 0; }
+.watch .d { flex: none; font-weight: 700; color: var(--me); min-width: 74px; }
+.hashtags { color: var(--muted); font-size: 13px; margin-top: 18px; }
+footer { color: var(--muted); font-size: 12.5px; margin-top: 26px; text-align: center; line-height: 1.7; }
+
+@media (max-width: 520px) {
+  h1 { font-size: 23px; }
+  .card { padding: 16px 14px 12px; }
+  .card h3 { font-size: 17.5px; }
+}
+@page { size: A4; margin: 12mm 11mm; }
+@media print {
+  :root { --bg: #fff; --surface: #fff; --surface-2: #f3f4f8; --text: #171b26; --muted: #5f6678; --border: #dfe2ea;
+    --ai: #4f46e5; --ai-soft: #eef0ff; --fin: #0a8a66; --fin-soft: #e6f6f0; --au: #c2410c; --au-soft: #fff1e8; --me: #9a5b00; --me-bg: #fff8e8;
+    --me-border: #f2b23a; --mark: #ffe28a; --pick: #d97706; --shadow: none; }
+  body { font-size: 12.5px; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wrap { max-width: none; padding: 0; }
+  .actions { display: none; }
+  h1 { font-size: 21px; margin: 8px 0 6px; }
+  .pick { margin: 12px 0 8px; padding: 10px 14px; }
+  .toc li { padding: 3px 0; font-size: 13px; }
+  .section-head { margin: 18px 2px 8px; break-after: avoid; }
+  /* let cards flow across pages (no half-empty pages) but keep each block whole */
+  .card { break-inside: auto; padding: 14px 16px 10px; margin-bottom: 10px; }
+  .card-top, .card h3, .orig { break-after: avoid; }
+  .card h3 { font-size: 15.5px; margin-top: 6px; }
+  .summary, .points, .why, .me, .links, .closing section { break-inside: avoid; }
+  .points li, .why, .me li { font-size: 12px; }
+  .me { padding: 10px 12px; }
+  .me-point { font-size: 13px; }
+  .closing { break-inside: auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">☀️ FINAI 모닝 브리핑</div>
+    <div class="date">2026년 12월 2일 (수)</div>
+    <h1>AI 에이전트가 이체·여신·AML로…규칙과 성과가 함께 나옴</h1>
+    <p class="overview">구글·Anthropic·아마존이 각각 다중 에이전트 코딩, AI 수학 연구, 오픈웨이트 모델로 기술 경쟁의 축을 넓힘. 금융에서는 한국 금융위가 AI 에이전트 이체 규칙을 내놓았고, NAB·Sumsub은 여신·AML 현장 성과를, 가트너는 CFO들의 AI 재원 마련 실태를 공개함.</p>
+    <div class="chips">
+      <span class="chip">🔎 검색 3시간 9분 · 탐색 17회 · 검색어 93개 · 출처 107곳 → 후보 39건</span>
+      <span class="chip">✨ 엄선 7건</span>
+    </div>
+    <div class="actions">
+<a class="btn" href="brief.pdf" download>📄 PDF 다운로드</a><a class="btn ghost" href="../">🗂 지난 브리핑</a>    </div>
+  </header>
+
+  <a class="pick" href="#item-7">
+    <div class="label">🏆 오늘의 PICK · 나에게 가장 중요한 1건</div>
+    <div class="t">7. NAB, 에이전트 AI 30개 가동…여신메모 20% 단축</div>
+<div class="r">멜버른 본사 NAB가 여신메모·재무제표 스프레딩 같은 회계 실무에 AI를 적용한 수치를 공개해, 이 독자의 경력과 현지 취업 시장에 가장 직접적으로 이어짐.</div>  </a>
+
+  <ol class="toc">
+    <li><span class="n ai">1</span><a href="#item-1">🛠️ 구글 Antigravity, Gemini 4로 에이전트 &#39;스웜&#39; 지원</a></li>
+    <li><span class="n ai">2</span><a href="#item-2">🔐 Anthropic, 격자 암호 겨냥한 양자 공격 이론 공개</a></li>
+    <li><span class="n ai">3</span><a href="#item-3">📦 아마존 첫 오픈웨이트 모델 Ergo, 1.1조 파라미터</a></li>
+    <li><span class="n finance">4</span><a href="#item-4">🇰🇷 금융위, AI 에이전트 이체 실증·지급지시업 신설</a></li>
+    <li><span class="n finance">5</span><a href="#item-5">📊 가트너: 54%, 2027 AI 예산을 판관비 감축으로 충당</a></li>
+    <li><span class="n finance">6</span><a href="#item-6">🕵️ Sumsub×Sphinx, AI가 AML 경보 조사·SAR 초안</a></li>
+    <li><span class="n au">7</span><a href="#item-7">🏦 NAB, 에이전트 AI 30개 가동…여신메모 20% 단축</a></li>
+  </ol>
+
+  <div class="section ai">
+    <div class="section-head"><h2>🤖 PART 1 · AI 기술·업계</h2><span class="bar"></span></div>
+    <article class="card" id="item-1">
+      <div class="card-top">
+        <span class="num">1</span>
+        <span class="org">🛠️ Google</span>
+        <span>Google Blog · 11/30</span>
+<span class="tag">#Gemini 4</span><span class="tag">#코딩 에이전트</span><span class="tag">#멀티 에이전트</span>      </div>
+      <h3><a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/" target="_blank" rel="noopener">구글 Antigravity, Gemini 4로 에이전트 &#39;스웜&#39; 지원</a></h3>
+<p class="orig">How agents are reshaping software engineering</p>      <p class="summary">구글이 AI 코딩 도구 Antigravity에 Gemini 4 기반 신기능 4가지(Orchestrator, /swarm, Remote Agents, Plugin Marketplace)를 공개함. 핵심은 무거운 추론 모델(Carbon)과 빠른 실행 모델(Hydrogen)이 한 작업 안에서 자동으로 바통을 주고받아 속도와 비용을 줄인 것임.</p>
+      <ul class="points"><li>Orchestrator: Carbon이 계획, Hydrogen이 코딩·테스트 분담</li><li>Terminal-Bench 4.0서 19% 빠르고 할당량 24% 절감</li><li>/swarm 병렬+검증 에이전트, 구글 직원 10만+ 매일 사용</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 코딩 AI 경쟁의 축이 &#39;더 똑똑한 모델 하나&#39;에서 &#39;여러 모델·에이전트를 조율(orchestration)하는 시스템&#39;으로 옮겨가는 신호임. 가격·정식 출시(GA) 일정은 아직 공개되지 않음.</p>      <div class="links">
+        <a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://antigravity.google" target="_blank" rel="noopener">Antigravity 공식 사이트 ↗</a>      </div>
+    </article>
+    <article class="card" id="item-2">
+      <div class="card-top">
+        <span class="num">2</span>
+        <span class="org">🔐 Anthropic</span>
+        <span>GitHub (anthropics/formal-math) · 11/30</span>
+<span class="tag">#양자내성암호</span><span class="tag">#AI 수학</span><span class="tag">#Lean</span>      </div>
+      <h3><a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noopener">Anthropic, 격자 암호 겨냥한 양자 공격 이론 공개</a></h3>
+<p class="orig">anthropics/formal-math — lattices (four papers + Lean formalization)</p>      <p class="summary">Anthropic이 격자 기반 암호(lattice cryptography) 수학 논문 4편과 Lean 정형 증명(formalization)을 공개함. 일부 Module-LWE 문제를 준다항 시간(quasi-polynomial time)에 푸는 양자 알고리즘을 제시했지만, 전문가들은 현행 표준을 깨지 못하는 &#39;은하급(galactic)&#39; 이론이라고 평가함.</p>
+      <ul class="points"><li>논문 4편+Lean 증명 공개, 11/16 CIRG 회원들에게 먼저 공유</li><li>대상: NIST 표준 ML-KEM·ML-DSA의 기반인 Module-LWE</li><li>Cloudflare: 논리 큐비트 수십억 개 필요, 현행 암호 안전</li></ul>
+<p class="why"><b>💡 왜 중요?</b> AI가 최전선 암호 수학 결과를 내고 정형 검증까지 마치는 단계에 왔다는 점이 핵심임. CIRG는 양자내성암호(PQC) 전환을 계속하면서 하이브리드 방식과 암호 민첩성(crypto-agility)을 갖추라고 권고함.</p>      <div class="links">
+        <a href="https://github.com/anthropics/formal-math/tree/main/lattices" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">CIRG 초기 평가 ↗</a><a href="https://blog.cloudflare.com/pq-is-still-safe/" target="_blank" rel="noopener">Cloudflare: PQ is still safe ↗</a>      </div>
+    </article>
+    <article class="card" id="item-3">
+      <div class="card-top">
+        <span class="num">3</span>
+        <span class="org">📦 Amazon (AWS)</span>
+        <span>TechCrunch · 12/1</span>
+<span class="tag">#오픈웨이트</span><span class="tag">#AWS</span><span class="tag">#Trainium3</span>      </div>
+      <h3><a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/" target="_blank" rel="noopener">아마존 첫 오픈웨이트 모델 Ergo, 1.1조 파라미터</a></h3>
+<p class="orig">Amazon releases its first open-weight model, Ergo, to protect enterprise &#39;exhaust&#39;</p>      <p class="summary">아마존(AWS)이 자체 개발한 첫 오픈웨이트(open-weight) 모델 Ergo를 공개함. 1.1조(1.1T) 파라미터 규모의 장기 에이전트·코딩용 모델로, 기업이 내려받아 자체 인프라에서 돌릴 수 있어 프롬프트·데이터를 외부 모델사에 넘기지 않아도 됨.</p>
+      <ul class="points"><li>1.1T 파라미터, 장기(long-horizon) 에이전트·코딩 특화</li><li>Bedrock·Trainium3서 초당 400+ 토큰, 터보 모드 2,200</li><li>SGLang·vLLM으로 서빙 가능, 라이선스 조건은 미공개</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 클라우드 1위 AWS가 &#39;미국산 오픈웨이트&#39;를 앞세워 데이터 주권을 원하는 기업 수요를 공략함. 금융처럼 데이터 반출에 민감한 업종의 선택지가 늘어남.</p>      <div class="links">
+        <a href="https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/" target="_blank" rel="noopener">원문 보기 ↗</a>
+      </div>
+    </article>
+  </div>
+  <div class="section finance">
+    <div class="section-head"><h2>💰 PART 2 · AI × 재무·금융</h2><span class="bar"></span></div>
+    <article class="card" id="item-4">
+      <div class="card-top">
+        <span class="num">4</span>
+        <span class="org">🇰🇷 금융위원회 (FSC)</span>
+        <span>금융위원회 보도자료 · 12/1</span>
+<span class="tag">#AI 에이전트</span><span class="tag">#규제 샌드박스</span><span class="tag">#한국</span>      </div>
+      <h3><a href="https://www.fsc.go.kr/no010101/88286" target="_blank" rel="noopener">금융위, AI 에이전트 이체 실증·지급지시업 신설</a></h3>
+<p class="orig">AI와 금융이 서로의 성장동력이 되는 선순환 구조를 만들어 나가겠습니다 - 「AI와 금융이 만드는 새로운 미래를 위한 간담회」 개최</p>      <p class="summary">금융위원회가 12월 1일 민관합동 &#39;금융권 AX(AI 전환) 추진방안&#39;을 발표함. 2027년 1월 샌드박스에서 AI 에이전트 이체 실증을 시작하고, 자금을 보유하지 않고 이체·결제만 지시하는 &#39;지급지시업(가칭)&#39; 신설과 망분리·개인신용정보 동의 규제 완화를 추진함.</p>
+      <ul class="points"><li>1단계(2027.1): 본인 계좌 간 이체·결제일 변경 실증</li><li>2단계(2027 하반기): 한도 내 타인 이체·저위험 상품 가입</li><li>실행 전 이용자 승인 의무, AI 판단 근거 기록(뉴스핌)</li></ul>
+<p class="why"><b>💡 왜 중요?</b> &#39;에이전트가 고객 대신 거래하는 금융&#39;의 규칙을 한국이 처음으로 구체화함. 권한 위임, 책임 소재, 결제 표준(금결원 K-Agent 프로토콜)이 앞으로의 핵심 쟁점임.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 4/5">●●●●○</span></div>
+        <p class="me-point"><span>에이전트의 권한·승인·로그 설계는 내부통제(Internal Control) 경험이 그대로 통하는 영역임.</span></p>
+<ul><li>보도자료 별첨2 PDF에서 5개 분과 과제 정리</li><li>에이전트 이체 승인·감사 로그 흐름도 그리기</li><li>K-Agent와 해외 에이전트 결제 표준 비교하기</li></ul><div class="skills"><span class="skill">Agentic AI</span><span class="skill">Internal Control</span><span class="skill">Payment Protocol</span><span class="skill">RegTech</span></div>      </div>
+      <div class="links">
+        <a href="https://www.fsc.go.kr/no010101/88286" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://www.newspim.com/news/view/20261201000396" target="_blank" rel="noopener">뉴스핌: &#39;AI가 대신 이체&#39; 내년 1월 실증 ↗</a><a href="https://en.sedaily.com/finance/2026/12/01/korea-to-phase-in-ai-agents-for-transfers-deposit-sales" target="_blank" rel="noopener">Seoul Economic Daily (영문) ↗</a>      </div>
+    </article>
+    <article class="card" id="item-5">
+      <div class="card-top">
+        <span class="num">5</span>
+        <span class="org">📊 Gartner</span>
+        <span>Gartner Newsroom · 11/30</span>
+<span class="tag">#CFO</span><span class="tag">#AI ROI</span><span class="tag">#SG&amp;A</span>      </div>
+      <h3><a href="https://www.gartner.com/en/newsroom/press-releases/2026-11-30-gartner-says-enterprises-risk-undermining" target="_blank" rel="noopener">가트너: 54%, 2027 AI 예산을 판관비 감축으로 충당</a></h3>
+<p class="orig">Gartner Says Enterprises Risk Undermining AI Returns Through Early SG&amp;A Cuts</p>      <p class="summary">가트너가 매출 2.5억 달러 이상 기업의 재무 임원 150명을 조사(2026년 8월)한 결과, 54%가 2027년 AI 지출 증가분을 판매관리비(SG&amp;A) 인력·비용 감축으로 충당할 계획임. 가트너는 AI 워크플로가 안정되기 전 인력부터 줄이면 업무 지식 손실과 병목으로 AI 성과가 오히려 훼손된다고 경고함.</p>
+      <ul class="points"><li>54% 판관비 감축으로 AI 재원, 46%는 순증 예산 편성</li><li>70% AI로 판관비 인력 감소 예상, 41% 2027 감원 계획</li><li>경직된 12개월 회수(payback) 요구가 전략 가치 막는다고 지적</li></ul>
+<p class="why"><b>💡 왜 중요?</b> CFO들이 AI를 &#39;역량 투자&#39;보다 &#39;비용 절감 프로젝트&#39;로 보는 경향이 수치로 확인됨. 2027년 재무·백오피스 인력 구조 변화가 본격화될 신호임.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 4/5">●●●●○</span></div>
+        <p class="me-point"><span>AI ROI를 인력 절감만이 아닌 지표로 설계할 줄 알면 재무+AI 인재로 차별화됨.</span></p>
+<ul><li>AI 투자 NPV·회수기간 엑셀 모델 만들기</li><li>결산 업무별 자동화 성숙도 매트릭스 작성</li><li>절감 외 지표(오류율·마감일수) KPI 정의하기</li></ul><div class="skills"><span class="skill">FP&amp;A</span><span class="skill">AI ROI</span><span class="skill">SG&amp;A Analysis</span><span class="skill">Business Case</span></div>      </div>
+      <div class="links">
+        <a href="https://www.gartner.com/en/newsroom/press-releases/2026-11-30-gartner-says-enterprises-risk-undermining" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://www.gartner.com/en/newsroom/press-releases/2026-09-24-gartner-says-cfos-must-take-a-more-disciplined-approach" target="_blank" rel="noopener">Gartner: CFO AI 투자 규율 (9월) ↗</a>      </div>
+    </article>
+    <article class="card" id="item-6">
+      <div class="card-top">
+        <span class="num">6</span>
+        <span class="org">🕵️ Sumsub / Sphinx</span>
+        <span>Fintech News Singapore · 12/1</span>
+<span class="tag">#AML</span><span class="tag">#RegTech</span><span class="tag">#Human-in-the-loop</span>      </div>
+      <h3><a href="https://fintechnews.sg/142887/regtech/sumsub-sphinx-ai-compliance-agents/" target="_blank" rel="noopener">Sumsub×Sphinx, AI가 AML 경보 조사·SAR 초안</a></h3>
+<p class="orig">Sumsub and Sphinx link AI agents to AML/KYC alert investigation</p>      <p class="summary">신원확인·AML 플랫폼 Sumsub이 Sphinx와 손잡고, Sumsub이 띄운 컴플라이언스 경보를 Sphinx의 AI 에이전트가 조사하도록 연동함. 에이전트가 오탐(false positive)을 정리하고 의심거래보고서(SAR) 초안을 증거와 함께 작성하며, 제출 전에는 반드시 분석가가 승인함.</p>
+      <ul class="points"><li>10개국에서 공동 고객 대상 실제 운영(production) 중</li><li>내·외부 데이터·워치리스트 수집, 단계별 감사 추적 기록</li><li>SR 11-7 모델 리스크 기준 설계, 도입 1주 이내(회사 주장)</li></ul>
+<p class="why"><b>💡 왜 중요?</b> AML 비용의 대부분을 차지하는 경보 조사·오탐 처리는 에이전트가 맡고 사람은 최종 승인만 하는 human-in-the-loop 구조가 상용화됨. 은행·핀테크·크립토·신협이 대상임.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 4/5">●●●●○</span></div>
+        <p class="me-point"><span>AUSTRAC 규제를 받는 호주 은행·핀테크의 컴플라이언스·AML 분석 직무와 바로 이어지는 패턴임.</span></p>
+<ul><li>공개 거래 데이터로 AML 경보 분류 모델 만들기</li><li>SR 11-7과 AUSTRAC SMR 요건 비교 정리</li><li>LLM으로 근거 인용한 SAR 초안 데모 만들기</li></ul><div class="skills"><span class="skill">AML/KYC</span><span class="skill">SR 11-7</span><span class="skill">LLM Agents</span><span class="skill">Audit Trail</span></div>      </div>
+      <div class="links">
+        <a href="https://fintechnews.sg/142887/regtech/sumsub-sphinx-ai-compliance-agents/" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://www.trmlabs.com/resources/blog/trm-labs-and-sphinx-partner-to-enable-compliance-at-scale-with-ai-powered-agents" target="_blank" rel="noopener">Sphinx–TRM Labs 파트너십(2025) ↗</a>      </div>
+    </article>
+  </div>
+  <div class="section au">
+    <div class="section-head"><h2>🇦🇺 PART 3 · 호주 소식</h2><span class="bar"></span></div>
+    <article class="card is-pick" id="item-7">
+<span class="ribbon">🏆 PICK</span>      <div class="card-top">
+        <span class="num">7</span>
+        <span class="org">🏦 NAB (National Australia Bank)</span>
+        <span>Capital Brief · 11/30</span>
+<span class="tag">#호주 은행</span><span class="tag">#Agentic AI</span><span class="tag">#여신심사</span>      </div>
+      <h3><a href="https://capitalbrief.com/article/nabs-strategic-wait-and-see-approach-to-winning-the-ai-arms-race-563c253e-f5d2-4caa-a253-3ffac82c6399" target="_blank" rel="noopener">NAB, 에이전트 AI 30개 가동…여신메모 20% 단축</a></h3>
+<p class="orig">NAB&#39;s strategic &#39;wait-and-see&#39; approach to winning the AI arms race</p>      <p class="summary">NAB가 11월 30일 처음 연 투자자 대상 AI 브리핑(AI@NAB)에서 에이전트형 AI(agentic AI) 솔루션 30개가 이미 가동 중이라고 밝힘. Pete Steel AI 총괄은 &#39;호주 최고의 AI 은행&#39;을 목표로 하되, JPMorgan 같은 글로벌 최전선 바로 뒤에서 따라가며 몇 달 만에 범용화될 도구에는 과잉투자하지 않겠다는 전략을 제시함.</p>
+      <ul class="points"><li>에이전트 AI 30개 가동, Anthropic·AWS 지원 스쿼드 약 50개</li><li>은행원 1,000명 여신심사 활용, 메모 작성 20%↓(목표 80%)</li><li>재무제표 스프레딩 1~2일→1시간 목표, 사이버 분류 80%↓</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 호주 4대 은행이 AI 성과를 투자자 앞에서 수치로 공개한 사례이며, AI 리스크를 별도 중대 리스크로 두고 이사회가 감독하는 거버넌스 모델도 함께 제시함. 다만 수치는 경영진 목표와 초기 성과임.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 5/5">●●●●●</span></div>
+        <p class="me-point"><span>여신메모·재무제표 스프레딩은 회계 경력자가 바로 이해하는 업무라 NAB 같은 은행 AI 직무에서 가장 강한 무기가 됨.</span></p>
+<ul><li>ASX 공시 재무제표로 LLM 스프레딩 데모 만들기</li><li>여신메모 초안 생성+검토 체크리스트 설계</li><li>NAB·CBA AI 채용공고 요구 역량 정리하기</li></ul><div class="skills"><span class="skill">Financial Spreading</span><span class="skill">Credit Analysis</span><span class="skill">Agentic AI</span><span class="skill">AI Governance</span></div>      </div>
+      <div class="links">
+        <a href="https://capitalbrief.com/article/nabs-strategic-wait-and-see-approach-to-winning-the-ai-arms-race-563c253e-f5d2-4caa-a253-3ffac82c6399" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://www.ad-hoc-news.de/boerse/news/corporate-news/national-australia-bank-stock-expands-ai-rollout-with-30-live-tools/70571267" target="_blank" rel="noopener">ad-hoc-news: NAB 30개 AI 도구 상세 ↗</a>      </div>
+    </article>
+  </div>
+
+  <div class="closing">
+<section><h2>💬 오늘의 코멘트</h2><p>기술 쪽에서는 구글 Antigravity처럼 계획·실행·검증을 나눠 맡는 다중 에이전트 구조가 표준이 되고 있고, 금융 현장에서는 그 구조가 그대로 쓰이고 있음. NAB의 여신메모와 Sumsub·Sphinx의 SAR 초안 모두 &#39;AI가 작성하고 사람이 승인&#39;하는 방식이며, 한국 금융위도 실행 전 이용자 승인과 판단 근거 기록을 의무화함. 결국 승인 단계, 감사 추적(audit trail), 권한 범위를 설계하는 일이 핵심인데, 이는 내부통제와 감사를 다뤄 본 재무 경력자가 강한 영역임. 가트너 경고처럼 기업들이 조기 감원으로 업무 지식을 잃을 위험이 크므로, &#39;업무를 아는 AI 엔지니어&#39;의 가치는 더 커질 것임.</p></section><section><h2>✅ 오늘 해 볼 것</h2>
+      <ul class="todo"><li>ASX 공시 재무제표로 스프레딩 데모 만들기</li><li>금융위 AX 추진방안 별첨2 PDF 요약하기</li><li>Antigravity 설치해 /swarm 직접 써 보기</li></ul></section><section><h2>📖 오늘의 용어</h2>
+      <p><span class="term">재무제표 스프레딩 (Financial Spreading)</span> — 재무제표 숫자를 은행 표준 양식에 옮겨 담는 작업. 여신 담당자는 이렇게 정리한 데이터로 비율 분석과 신용평가를 하며, NAB는 1~2일 걸리던 이 작업을 AI로 1시간까지 줄이는 것을 목표로 함.</p></section><section><h2>📅 주목할 일정</h2>
+      <ul class="watch"><li><span class="d">12/3</span><span>젠슨 황 엔비디아 CEO, 미 상원 은행위원회 증언 (칩 수출 통제)</span></li><li><span class="d">12/9</span><span>Claude Projects, Team 플랜에 기본 활성화 (베타)</span></li><li><span class="d">12/15</span><span>과기정통부 국민 AI 서비스 &#39;모두의 AI&#39; 베타 출시</span></li></ul></section><div class="hashtags">#AgenticAI #AIinFinance #금융AX #NAB #RegTech #FinAI </div>  </div>
+
+  <footer>
+    FinAI 모닝 브리핑 · 2026-12-02 · 검색 3시간 9분 · 탐색 17회 · 검색어 93개 · 출처 107곳 → 후보 39건 → 엄선 7건<br>
+    Claude 구독으로 자동 검색·요약 · 수치와 세부 내용은 원문 링크에서 꼭 확인하세요.
+  </footer>
+</div>
+</body>
+</html>
