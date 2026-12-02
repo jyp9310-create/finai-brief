@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinAI 모닝 브리핑 · 2026-12-03</title>
+<meta name="description" content="AWS가 판 깔고, 금융은 AI 비용·위조·규제와 씨름">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FinAI 모닝 브리핑 · 2026년 12월 3일 (목)">
+<meta property="og:description" content="AWS가 판 깔고, 금융은 AI 비용·위조·규제와 씨름">
+<meta property="og:image" content="https://jyp9310-create.github.io/finai-brief/2026-12-03/card.png">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://jyp9310-create.github.io/finai-brief/2026-12-03/"><style>
+:root {
+  --bg: #f5f6fa; --surface: #ffffff; --surface-2: #f0f2f8; --text: #171b26; --muted: #5f6678;
+  --border: #e2e5ee; --ai: #4f46e5; --ai-soft: #eef0ff; --fin: #0a8a66; --fin-soft: #e6f6f0; --au: #c2410c; --au-soft: #fff1e8;
+  --me: #9a5b00; --me-bg: #fff8e8; --me-border: #f2b23a; --mark: #ffe28a; --pick: #d97706;
+  --shadow: 0 1px 2px rgba(16,24,40,.05), 0 6px 20px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1016; --surface: #151a23; --surface-2: #1c2330; --text: #e9ecf3; --muted: #9ba3b4;
+    --border: #283041; --ai: #9496ff; --ai-soft: #222546; --fin: #3fd3a8; --fin-soft: #10302a;
+    --au: #fb923c; --au-soft: #3a2214;
+    --me: #fcc54a; --me-bg: #29220f; --me-border: #a77a1e; --mark: #6a5312; --pick: #fbbf24;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1016; --surface: #151a23; --surface-2: #1c2330; --text: #e9ecf3; --muted: #9ba3b4;
+  --border: #283041; --ai: #9496ff; --ai-soft: #222546; --fin: #3fd3a8; --fin-soft: #10302a;
+  --au: #fb923c; --au-soft: #3a2214;
+  --me: #fcc54a; --me-bg: #29220f; --me-border: #a77a1e; --mark: #6a5312; --pick: #fbbf24; --shadow: none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Noto Sans KR", "Segoe UI", sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+a { color: inherit; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 28px 16px 56px; }
+
+/* header */
+.masthead { padding: 4px 2px 18px; }
+.brand { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
+.date { font-size: 14px; color: var(--muted); margin-top: 2px; }
+h1 { font-size: 27px; line-height: 1.35; margin: 14px 0 10px; letter-spacing: -.01em; }
+.overview { color: var(--muted); margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+.actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.btn { font-size: 14px; font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 10px; background: var(--text); color: var(--bg); }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+/* pick + toc */
+.pick { display: block; text-decoration: none; margin: 20px 0 12px; padding: 14px 16px; border-radius: 14px;
+  background: var(--me-bg); border: 1px solid var(--me-border); }
+.pick .label { font-size: 12.5px; font-weight: 800; color: var(--me); letter-spacing: .03em; }
+.pick .t { font-weight: 700; font-size: 17px; margin-top: 2px; }
+.pick .r { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.toc { list-style: none; margin: 0 0 8px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.toc li { display: flex; gap: 10px; padding: 5px 0; font-size: 14.5px; }
+.toc li + li { border-top: 1px dashed var(--border); }
+.toc a { text-decoration: none; }
+.toc .n { flex: none; width: 22px; height: 22px; border-radius: 6px; font-size: 12px; font-weight: 800; display: grid; place-items: center; color: #fff; }
+.toc .n.ai { background: var(--ai); } .toc .n.finance { background: var(--fin); } .toc .n.au { background: var(--au); }
+
+/* sections */
+.section-head { display: flex; align-items: baseline; gap: 10px; margin: 34px 2px 12px; }
+.section-head h2 { font-size: 19px; margin: 0; }
+.section-head .bar { flex: 1; height: 2px; background: var(--accent); opacity: .35; border-radius: 2px; }
+.section.ai { --accent: var(--ai); --accent-soft: var(--ai-soft); }
+.section.finance { --accent: var(--fin); --accent-soft: var(--fin-soft); }
+.section.au { --accent: var(--au); --accent-soft: var(--au-soft); }
+
+/* cards */
+.card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 18px 18px 14px; margin-bottom: 14px; box-shadow: var(--shadow); break-inside: avoid; }
+.card.is-pick { border-color: var(--me-border); }
+.ribbon { position: absolute; top: -10px; right: 14px; font-size: 12px; font-weight: 800; padding: 3px 10px;
+  border-radius: 999px; background: var(--pick); color: #fff; }
+.card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-size: 13px; color: var(--muted); }
+.num { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-weight: 800;
+  font-size: 14px; color: #fff; background: var(--accent); }
+.org { font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; }
+.tag { color: var(--muted); }
+.card h3 { font-size: 19px; line-height: 1.4; margin: 10px 0 2px; }
+.card h3 a { text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.orig { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.summary { margin: 0 0 10px; }
+.points { list-style: none; padding: 0; margin: 0 0 12px; }
+.points li { position: relative; padding-left: 18px; margin: 4px 0; font-size: 15px; }
+.points li::before { content: ""; position: absolute; left: 3px; top: .72em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+.why { font-size: 14.5px; background: var(--surface-2); border-radius: 10px; padding: 9px 12px; margin: 0 0 12px; }
+.why b { color: var(--accent); }
+.me { border: 1.5px solid var(--me-border); background: var(--me-bg); border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; }
+.me-head { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 800; color: var(--me); }
+.dots { letter-spacing: 2px; font-size: 12px; }
+.me-point { font-weight: 700; font-size: 16px; margin: 6px 0 6px; }
+.me-point span { background: linear-gradient(transparent 58%, var(--mark) 58%); }
+.me ul { margin: 0; padding: 0; list-style: none; }
+.me li { font-size: 14.5px; padding-left: 20px; position: relative; margin: 3px 0; }
+.me li::before { content: "↳"; position: absolute; left: 2px; color: var(--me); font-weight: 700; }
+.skills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.skill { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--me-border); }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+.links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+
+/* closing */
+.closing { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-top: 30px; break-inside: avoid; }
+.closing h2 { font-size: 17px; margin: 0 0 6px; }
+.closing section + section { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border); }
+.closing p { margin: 0; }
+.todo { list-style: none; padding: 0; margin: 0; }
+.todo li { padding-left: 26px; position: relative; margin: 6px 0; }
+.todo li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--fin); }
+.term { font-weight: 800; color: var(--ai); }
+.watch { list-style: none; padding: 0; margin: 0; }
+.watch li { display: flex; gap: 10px; margin: 4px 0; }
+.watch .d { flex: none; font-weight: 700; color: var(--me); min-width: 74px; }
+.hashtags { color: var(--muted); font-size: 13px; margin-top: 18px; }
+footer { color: var(--muted); font-size: 12.5px; margin-top: 26px; text-align: center; line-height: 1.7; }
+
+@media (max-width: 520px) {
+  h1 { font-size: 23px; }
+  .card { padding: 16px 14px 12px; }
+  .card h3 { font-size: 17.5px; }
+}
+@page { size: A4; margin: 12mm 11mm; }
+@media print {
+  :root { --bg: #fff; --surface: #fff; --surface-2: #f3f4f8; --text: #171b26; --muted: #5f6678; --border: #dfe2ea;
+    --ai: #4f46e5; --ai-soft: #eef0ff; --fin: #0a8a66; --fin-soft: #e6f6f0; --au: #c2410c; --au-soft: #fff1e8; --me: #9a5b00; --me-bg: #fff8e8;
+    --me-border: #f2b23a; --mark: #ffe28a; --pick: #d97706; --shadow: none; }
+  body { font-size: 12.5px; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wrap { max-width: none; padding: 0; }
+  .actions { display: none; }
+  h1 { font-size: 21px; margin: 8px 0 6px; }
+  .pick { margin: 12px 0 8px; padding: 10px 14px; }
+  .toc li { padding: 3px 0; font-size: 13px; }
+  .section-head { margin: 18px 2px 8px; break-after: avoid; }
+  /* let cards flow across pages (no half-empty pages) but keep each block whole */
+  .card { break-inside: auto; padding: 14px 16px 10px; margin-bottom: 10px; }
+  .card-top, .card h3, .orig { break-after: avoid; }
+  .card h3 { font-size: 15.5px; margin-top: 6px; }
+  .summary, .points, .why, .me, .links, .closing section { break-inside: avoid; }
+  .points li, .why, .me li { font-size: 12px; }
+  .me { padding: 10px 12px; }
+  .me-point { font-size: 13px; }
+  .closing { break-inside: auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">☀️ FINAI 모닝 브리핑</div>
+    <div class="date">2026년 12월 3일 (목)</div>
+    <h1>AWS가 판 깔고, 금융은 AI 비용·위조·규제와 씨름</h1>
+    <p class="overview">re:Invent에서 Anthropic의 Claude 온프레미스, OpenAI의 GPT-6 사이버 모델이 AWS로 들어왔고, 구글은 실시간 음성 모델 Gemini 4 Live를 공개함. 금융 쪽에서는 AI 에이전트 비용 통제(Bain), AI로 위조한 보험 증빙 탐지(Veridox), AI 음성봇 영업 규제(ASIC)처럼 &#39;통제와 검증&#39;이 공통 화두로 떠오름.</p>
+    <div class="chips">
+      <span class="chip">🔎 검색 1시간 2분 · 탐색 17회 · 검색어 77개 · 출처 77곳 → 후보 52건</span>
+      <span class="chip">✨ 엄선 7건</span>
+    </div>
+    <div class="actions">
+<a class="btn" href="brief.pdf" download>📄 PDF 다운로드</a><a class="btn ghost" href="../">🗂 지난 브리핑</a>    </div>
+  </header>
+
+  <a class="pick" href="#item-4">
+    <div class="label">🏆 오늘의 PICK · 나에게 가장 중요한 1건</div>
+    <div class="t">4. CFO 77% &#39;AI 에이전트 예상 밖 비용&#39; 경험</div>
+<div class="r">AI 에이전트 비용 통제가 원가배분·예산통제라는 회계 역량의 문제임을 수치로 보여 줘서, 재무 경력과 AI 전공을 잇는 포지셔닝에 바로 쓸 수 있음.</div>  </a>
+
+  <ol class="toc">
+    <li><span class="n ai">1</span><a href="#item-1">🏦 Claude, AWS 통해 고객 데이터센터에 첫 설치</a></li>
+    <li><span class="n ai">2</span><a href="#item-2">🛡️ OpenAI, AWS Bedrock에 GPT-6 사이버 모델 공급</a></li>
+    <li><span class="n ai">3</span><a href="#item-3">🎙️ 구글 Gemini 4 Live 공개, 첫 응답 0.39초</a></li>
+    <li><span class="n finance">4</span><a href="#item-4">💸 CFO 77% &#39;AI 에이전트 예상 밖 비용&#39; 경험</a></li>
+    <li><span class="n finance">5</span><a href="#item-5">☁️ PwC, AWS와 &#39;인텔리전트 클라우드 그룹&#39; 신설</a></li>
+    <li><span class="n finance">6</span><a href="#item-6">🔍 Veridox, AI 위조 보험 청구 탐지로 $650만 유치</a></li>
+    <li><span class="n au">7</span><a href="#item-7">📞 ASIC &#34;연금 상담 AI 봇 전화, 바로 끊어라&#34;</a></li>
+  </ol>
+
+  <div class="section ai">
+    <div class="section-head"><h2>🤖 PART 1 · AI 기술·업계</h2><span class="bar"></span></div>
+    <article class="card" id="item-1">
+      <div class="card-top">
+        <span class="num">1</span>
+        <span class="org">🏦 AWS / Anthropic</span>
+        <span>About Amazon · 12/2</span>
+<span class="tag">#Anthropic</span><span class="tag">#온프레미스</span><span class="tag">#re:Invent</span>      </div>
+      <h3><a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents" target="_blank" rel="noopener">Claude, AWS 통해 고객 데이터센터에 첫 설치</a></h3>
+<p class="orig">AWS and Anthropic bring Claude on-premises via AI Factories</p>      <p class="summary">AWS와 Anthropic이 AWS AI Factories와 Amazon Bedrock으로 Claude를 고객 자체 데이터센터에서 돌릴 수 있게 함. 추론(inference)이 고객 시설 안에서 이뤄지는 건 처음이고, Claude Managed Agents for Amazon Bedrock도 프리뷰로 공개됨.</p>
+      <ul class="points"><li>AWS AI Factories로 고객 데이터센터에서 Claude 추론</li><li>Opus·Sonnet·Haiku·Fable 지원, Claude Code·Cowork도 사용</li><li>Nitro v7 Zero Operator Access로 AWS·모델사 접근 차단</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 데이터 주권이나 규제 때문에 퍼블릭 클라우드를 쓰기 어려운 은행·공공·에너지 기업도 최신 Claude를 쓸 수 있게 됨. 온프레미스 AI 시장에서 Microsoft·Google과 정면으로 경쟁하는 구도임.</p>      <div class="links">
+        <a href="https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/" target="_blank" rel="noopener">TechCrunch 보도 ↗</a><a href="https://www.geekwire.com/2026/aws-brings-claude-on-premises-racing-microsoft-and-google-for-customers-that-cant-use-the-cloud/" target="_blank" rel="noopener">GeekWire 분석 ↗</a>      </div>
+    </article>
+    <article class="card" id="item-2">
+      <div class="card-top">
+        <span class="num">2</span>
+        <span class="org">🛡️ OpenAI / AWS</span>
+        <span>OpenAI · 12/1</span>
+<span class="tag">#OpenAI</span><span class="tag">#AWS</span><span class="tag">#보안 AI</span>      </div>
+      <h3><a href="https://openai.com/index/openai-aws-reinvent-2026/" target="_blank" rel="noopener">OpenAI, AWS Bedrock에 GPT-6 사이버 모델 공급</a></h3>
+<p class="orig">OpenAI and AWS expand partnership at re:Invent</p>      <p class="summary">OpenAI가 re:Invent에서 AWS 협력을 넓혀, GPT-6 Cyber·Sol·Luna를 사이버보안 프로그램 Daybreak를 통해 Amazon Bedrock에서 제공함. Codex on Bedrock, Bedrock Managed Agents for OpenAI(공개 프리뷰), AWS·OpenAI 공동 FDE 프로그램도 함께 발표됨.</p>
+      <ul class="points"><li>GPT-6 Cyber·Sol·Luna, Bedrock에서 Daybreak로 제공</li><li>Bedrock Managed Agents for OpenAI 공개 프리뷰 시작</li><li>필수서비스 기업에 최대 $25M 크레딧(기업당 $5만)</li></ul>
+<p class="why"><b>💡 왜 중요?</b> OpenAI 최신 모델이 AWS의 기본 메뉴가 되면서 클라우드별 모델 독점 구도가 약해짐. JPMorgan·Robinhood 같은 금융사가 보안 레드팀에 쓰는 사례도 공개됨.</p>      <div class="links">
+        <a href="https://openai.com/index/openai-aws-reinvent-2026/" target="_blank" rel="noopener">원문 보기 ↗</a>
+      </div>
+    </article>
+    <article class="card" id="item-3">
+      <div class="card-top">
+        <span class="num">3</span>
+        <span class="org">🎙️ Google</span>
+        <span>Google Blog · 12/2</span>
+<span class="tag">#Google</span><span class="tag">#음성 AI</span><span class="tag">#실시간 번역</span>      </div>
+      <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener">구글 Gemini 4 Live 공개, 첫 응답 0.39초</a></h3>
+<p class="orig">Introducing Gemini 4 Live and Gemini 4 Live Translate</p>      <p class="summary">구글이 실시간 음성 모델 Gemini 4 Live와 Gemini 4 Live Translate를 공개함. 첫 음성 응답이 1초 넘게 걸리던 것이 0.39초로 줄었고, 번역은 70개 넘는 언어를 지원함.</p>
+      <ul class="points"><li>첫 음성 응답 0.39초, Gemini 3.8 Live(1초+)보다 빨라짐</li><li>Tau Voice v2 79.6%(이전 65.1%), 프리셋 음성 2,000개+</li><li>Live Translate 70개+ 언어, 대기 3초+→2초 미만</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 음성 에이전트의 응답 지연이 사람 대화 수준에 가까워져 콜센터·고객상담 자동화가 빨라질 전망임. Gemini app, Search, AI Studio, Live API에 동시에 풀려 개발자도 바로 써 볼 수 있음.</p>      <div class="links">
+        <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://9to5google.com/2026/12/02/gemini-4-live/" target="_blank" rel="noopener">9to5Google 보도 ↗</a>      </div>
+    </article>
+  </div>
+  <div class="section finance">
+    <div class="section-head"><h2>💰 PART 2 · AI × 재무·금융</h2><span class="bar"></span></div>
+    <article class="card is-pick" id="item-4">
+<span class="ribbon">🏆 PICK</span>      <div class="card-top">
+        <span class="num">4</span>
+        <span class="org">💸 Bain &amp; Company</span>
+        <span>PR Newswire (Bain &amp; Company) · 11/23</span>
+<span class="tag">#CFO</span><span class="tag">#에이전트 비용</span><span class="tag">#FinOps</span>      </div>
+      <h3><a href="https://www.prnewswire.com/news-releases/77-of-cfos-and-finance-leaders-report-unexpected-agentic-ai-costs-but-only-17-are-highly-concernedbain--company-302947677.html" target="_blank" rel="noopener">CFO 77% &#39;AI 에이전트 예상 밖 비용&#39; 경험</a></h3>
+<p class="orig">77% of CFOs and finance leaders report unexpected agentic AI costs, but only 17% are highly concerned — Bain &amp; Company</p>      <p class="summary">Bain이 매출 $10억 이상 북미·유럽 기업의 CFO와 재무 리더 150명을 설문한 보고서 &#39;AI Agents Are Spending. Are CFOs in Control?&#39;을 냄. 77%가 에이전트 AI에서 예상 밖 비용을 겪었는데, 비용 통제를 크게 우려하는 곳은 17%뿐이고 통제 장치도 대부분 미비했음.</p>
+      <ul class="points"><li>북미·유럽 매출 $10억+ 기업 CFO 등 150명 설문</li><li>77% 예상 밖 비용, 크게 우려는 17%뿐</li><li>단위경제 측정 기업 75% 성과 충족 vs 미측정 45%</li></ul>
+<p class="why"><b>💡 왜 중요?</b> AI 에이전트가 스스로 API를 호출하며 돈을 쓰는 &#39;변동비&#39;가 되면서, 비용 가시성과 예산 통제가 CFO 조직의 새 과제가 됨. 결국 관리회계·FP&amp;A 역량이 AI 거버넌스의 중심이 된다는 신호임.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 5/5">●●●●●</span></div>
+        <p class="me-point"><span>에이전트 비용 통제는 결국 원가배분·예산통제 문제라서, 재무회계 경력이 AI 거버넌스에서 바로 무기가 됨.</span></p>
+<ul><li>에이전트별 원가센터·예산 배부 모델 설계하기</li><li>LLM API 호출당 비용 대시보드를 포트폴리오로</li><li>호주 공고에서 AI FinOps 직무 요건 수집하기</li></ul><div class="skills"><span class="skill">FinOps</span><span class="skill">Unit Economics</span><span class="skill">Cost Allocation</span><span class="skill">AI Governance</span></div>      </div>
+      <div class="links">
+        <a href="https://www.prnewswire.com/news-releases/77-of-cfos-and-finance-leaders-report-unexpected-agentic-ai-costs-but-only-17-are-highly-concernedbain--company-302947677.html" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://finance.yahoo.com/technology/ai/articles/77-cfos-finance-leaders-report-130000116.html" target="_blank" rel="noopener">Yahoo Finance 보도 ↗</a>      </div>
+    </article>
+    <article class="card" id="item-5">
+      <div class="card-top">
+        <span class="num">5</span>
+        <span class="org">☁️ PwC / AWS</span>
+        <span>PR Newswire (PwC) · 11/30</span>
+<span class="tag">#Big 4</span><span class="tag">#AWS</span><span class="tag">#에이전트 AI</span>      </div>
+      <h3><a href="https://www.prnewswire.com/news-releases/pwc-to-establish-new-intelligent-cloud-group-with-aws-through-expanded-three-year-collaboration-302950864.html" target="_blank" rel="noopener">PwC, AWS와 &#39;인텔리전트 클라우드 그룹&#39; 신설</a></h3>
+<p class="orig">PwC to establish new Intelligent Cloud Group with AWS through expanded three-year collaboration</p>      <p class="summary">PwC가 AWS와 3년 전략 협력을 맺고, 고객의 AI 투자를 측정 가능한 성과로 바꿔 주는 글로벌 조직 Intelligent Cloud Group을 만듦. 호주를 포함한 5개국에서 먼저 출범하고, PwC 자체 Advisory·Tax·Managed Services에도 AWS 에이전트 AI를 적용함.</p>
+      <ul class="points"><li>AWS와 3년 협력, 미·영·독·호주·인도에서 출범</li><li>은행·자본시장(BCM) 등 5개 산업에 집중</li><li>자사 Advisory·Tax·Managed Services에 에이전트 AI 적용</li></ul>
+<p class="why"><b>💡 왜 중요?</b> Big 4가 AI 도입을 넘어 &#39;AI 투자 ROI 증명&#39;을 하나의 사업 라인으로 상품화함. 세무·자문 업무 자체에도 에이전트를 넣어 회계법인의 일하는 방식이 바뀌고 있음.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 4/5">●●●●○</span></div>
+        <p class="me-point"><span>호주가 출범 시장이라 PwC Australia의 AI·클라우드 채용이 늘어날 신호로 볼 만함.</span></p>
+<ul><li>PwC Australia 공고에서 AWS·agentic 직무 검색</li><li>AWS Certified AI Practitioner 준비 시작</li><li>세무 업무 1개를 에이전트 워크플로로 설계</li></ul><div class="skills"><span class="skill">AWS</span><span class="skill">Agentic AI</span><span class="skill">Cloud Modernization</span><span class="skill">Tax Technology</span></div>      </div>
+      <div class="links">
+        <a href="https://www.prnewswire.com/news-releases/pwc-to-establish-new-intelligent-cloud-group-with-aws-through-expanded-three-year-collaboration-302950864.html" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://www.goingconcern.com/monday-morning-accounting-news-brief-young-professionals-are-awfully-optimistic-about-ai-deloitte-tops-auditor-ranking-11-30-26/" target="_blank" rel="noopener">Going Concern 회계 뉴스 브리프 ↗</a>      </div>
+    </article>
+    <article class="card" id="item-6">
+      <div class="card-top">
+        <span class="num">6</span>
+        <span class="org">🔍 Veridox</span>
+        <span>The Next Web · 12/1</span>
+<span class="tag">#보험 사기</span><span class="tag">#인슈어테크</span><span class="tag">#이미지 포렌식</span>      </div>
+      <h3><a href="https://thenextweb.com/news/veridox-6-5m-seed-ai-insurance-fraud" target="_blank" rel="noopener">Veridox, AI 위조 보험 청구 탐지로 $650만 유치</a></h3>
+<p class="orig">Veridox raises $6.5M to detect AI-faked images in insurance claims</p>      <p class="summary">영국 맨체스터 스타트업 Veridox가 보험 청구 서류·사진의 위조를 잡아내는 AI로 $6.5M 시드 투자를 받음. 사람 조사관이 보기 전에 편집 흔적을 먼저 걸러 주고, 에이전트끼리 진위를 다투는 &#39;AI Courtroom&#39; 기능도 준비 중임.</p>
+      <ul class="points"><li>PXN Ventures 주도 $6.5M 시드, 누적 $7.8M</li><li>제출 서류·사진의 편집 흔적을 사람 검토 전에 선별</li><li>Aviva 2025년 의심 청구 18,400건+, £2.33억</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 생성형 AI로 증빙을 위조하기 쉬워지면서, 보험·감사 업무에서 &#39;증빙의 진위 확인&#39;이 새 리스크로 떠오름. 여러 에이전트가 토론해서 판정하는 구조는 설명 가능성(explainability)을 높이는 방법으로도 주목됨.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 4/5">●●●●○</span></div>
+        <p class="me-point"><span>AI로 위조한 증빙을 걸러내는 일은 감사·경비 정산에서 증빙을 검증하는 일과 같은 문제임.</span></p>
+<ul><li>영수증 위변조 탐지 미니 프로젝트 만들기</li><li>multi-agent debate 논문 1편 읽기</li><li>호주 보험사 fraud analytics 공고 찾아보기</li></ul><div class="skills"><span class="skill">Image Forensics</span><span class="skill">Multi-agent Systems</span><span class="skill">Fraud Analytics</span><span class="skill">Insurance</span></div>      </div>
+      <div class="links">
+        <a href="https://thenextweb.com/news/veridox-6-5m-seed-ai-insurance-fraud" target="_blank" rel="noopener">원문 보기 ↗</a>
+      </div>
+    </article>
+  </div>
+  <div class="section au">
+    <div class="section-head"><h2>🇦🇺 PART 3 · 호주 소식</h2><span class="bar"></span></div>
+    <article class="card" id="item-7">
+      <div class="card-top">
+        <span class="num">7</span>
+        <span class="org">📞 ASIC</span>
+        <span>ASIC · 11/30</span>
+<span class="tag">#ASIC</span><span class="tag">#Superannuation</span><span class="tag">#AI 음성봇</span>      </div>
+      <h3><a href="https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation" target="_blank" rel="noopener">ASIC &#34;연금 상담 AI 봇 전화, 바로 끊어라&#34;</a></h3>
+<p class="orig">26-297MR ASIC warns Australians about AI bots calling to talk about superannuation</p>      <p class="summary">ASIC이 리드 제너레이터(lead generator, 잠재 고객 발굴 업체)가 AI 음성 봇으로 &#39;무료 super 점검&#39; 전화를 돌린다며 경보를 냄. 직접 걸어서 얻은 봇 &#39;Alex&#39;·&#39;Adam&#39;의 녹음을 공개했고, 이런 업체를 쓰는 라이선스 보유사도 법적 책임을 진다고 못박음.</p>
+      <ul class="points"><li>리드 제너레이터가 AI 봇으로 &#39;무료 super 점검&#39; 콜</li><li>봇 Alex·Adam 녹음 공개, 잔액 $70,000+ 여부 질문</li><li>묻기 전엔 AI임을 안 밝힘, 라이선스사도 책임</li></ul>
+<p class="why"><b>💡 왜 중요?</b> AI가 영업 콜의 규모와 비용 구조를 바꾸면서 소비자 피해 위험도 함께 커진다는 걸 호주 금융 규제기관이 공식 확인함. AI 고객 접점을 쓰는 호주 금융사에는 컨덕트 리스크(conduct risk) 관리가 새 숙제가 됨.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 4/5">●●●●○</span></div>
+        <p class="me-point"><span>AI 음성 에이전트가 규제 리스크가 된 실제 사례로, 호주 금융 컴플라이언스·RegTech AI 수요의 근거가 됨.</span></p>
+<ul><li>ASIC REP 845 요약 읽고 쟁점 정리하기</li><li>콜 녹취의 규정 위반을 잡는 NLP 데모 만들기</li><li>RegTech·compliance analyst 공고 찾아보기</li></ul><div class="skills"><span class="skill">RegTech</span><span class="skill">Speech Analytics</span><span class="skill">Conduct Risk</span><span class="skill">Superannuation</span></div>      </div>
+      <div class="links">
+        <a href="https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-297mr-asic-warns-australians-about-ai-bots-calling-to-talk-about-superannuation" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://www.abc.net.au/news/2026-11-30/asic-warns-ai-cold-calls-target-superannuation-funds/107442534" target="_blank" rel="noopener">ABC News 보도 ↗</a>      </div>
+    </article>
+  </div>
+
+  <div class="closing">
+<section><h2>💬 오늘의 코멘트</h2><p>오늘 Claude 온프레미스와 OpenAI on Bedrock은 프런티어 모델이 규제 금융사가 쓰는 &#39;기본 인프라&#39;가 되고 있다는 걸 보여 줌. 모델 접근이 쉬워질수록 남는 문제는 통제와 검증임. Bain은 에이전트 비용 통제가 안 된다는 점을, Veridox는 AI가 위조한 증빙을, ASIC은 AI로 커진 영업 규모가 만드는 컨덕트 리스크를 다룸. 셋 다 내부통제·원가배분·증빙 검증 같은 회계의 핵심 역량으로 풀어야 하는 문제라서, &#39;AI를 만들 줄 아는 사람&#39;보다 &#39;AI를 통제·감사할 줄 아는 사람&#39;으로 포지셔닝하는 게 차별점이 될 수 있음.</p></section><section><h2>✅ 오늘 해 볼 것</h2>
+      <ul class="todo"><li>Bain 권고 4개를 체크리스트로 정리하기</li><li>ASIC 26-297MR 읽고 쟁점 메모하기</li><li>Bedrock에서 Claude 호출당 비용 재 보기</li></ul></section><section><h2>📖 오늘의 용어</h2>
+      <p><span class="term">단위 경제성(Unit Economics)</span> — 업무·거래 1건당 드는 비용과 얻는 가치를 따지는 지표임. Bain 조사에서 이를 측정하는 기업은 75%가 AI 성과 기대를 충족했고, 측정하지 않는 기업은 45%에 그침.</p></section><section><h2>📅 주목할 일정</h2>
+      <ul class="watch"><li><span class="d">12/10</span><span>Google, Gemini 4 Live 탑재 스마트 안경 출시 (번역 기능은 미국·한국 먼저)</span></li><li><span class="d">12/10</span><span>호주 Privacy Act 자동화 의사결정(ADM) 투명성 의무 시행</span></li></ul></section><div class="hashtags">#AIFinance #AgenticAI #FinOps #ASIC #AWSreInvent #핀테크 </div>  </div>
+
+  <footer>
+    FinAI 모닝 브리핑 · 2026-12-03 · 검색 1시간 2분 · 탐색 17회 · 검색어 77개 · 출처 77곳 → 후보 52건 → 엄선 7건<br>
+    Claude 구독으로 자동 검색·요약 · 수치와 세부 내용은 원문 링크에서 꼭 확인하세요.
+  </footer>
+</div>
+</body>
+</html>
