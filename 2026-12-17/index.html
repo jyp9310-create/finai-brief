@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinAI 모닝 브리핑 · 2026-12-17</title>
+<meta name="description" content="AI 에이전트가 화면·계좌를 직접 다루고, 감독 규칙도 함께 강해짐">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FinAI 모닝 브리핑 · 2026년 12월 17일 (목)">
+<meta property="og:description" content="AI 에이전트가 화면·계좌를 직접 다루고, 감독 규칙도 함께 강해짐">
+<meta property="og:image" content="https://jyp9310-create.github.io/finai-brief/2026-12-17/card.png">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://jyp9310-create.github.io/finai-brief/2026-12-17/"><style>
+:root {
+  --bg: #f5f6fa; --surface: #ffffff; --surface-2: #f0f2f8; --text: #171b26; --muted: #5f6678;
+  --border: #e2e5ee; --ai: #4f46e5; --ai-soft: #eef0ff; --fin: #0a8a66; --fin-soft: #e6f6f0; --au: #c2410c; --au-soft: #fff1e8;
+  --me: #9a5b00; --me-bg: #fff8e8; --me-border: #f2b23a; --mark: #ffe28a; --pick: #d97706;
+  --shadow: 0 1px 2px rgba(16,24,40,.05), 0 6px 20px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1016; --surface: #151a23; --surface-2: #1c2330; --text: #e9ecf3; --muted: #9ba3b4;
+    --border: #283041; --ai: #9496ff; --ai-soft: #222546; --fin: #3fd3a8; --fin-soft: #10302a;
+    --au: #fb923c; --au-soft: #3a2214;
+    --me: #fcc54a; --me-bg: #29220f; --me-border: #a77a1e; --mark: #6a5312; --pick: #fbbf24;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1016; --surface: #151a23; --surface-2: #1c2330; --text: #e9ecf3; --muted: #9ba3b4;
+  --border: #283041; --ai: #9496ff; --ai-soft: #222546; --fin: #3fd3a8; --fin-soft: #10302a;
+  --au: #fb923c; --au-soft: #3a2214;
+  --me: #fcc54a; --me-bg: #29220f; --me-border: #a77a1e; --mark: #6a5312; --pick: #fbbf24; --shadow: none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Noto Sans KR", "Segoe UI", sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+a { color: inherit; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 28px 16px 56px; }
+
+/* header */
+.masthead { padding: 4px 2px 18px; }
+.brand { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
+.date { font-size: 14px; color: var(--muted); margin-top: 2px; }
+h1 { font-size: 27px; line-height: 1.35; margin: 14px 0 10px; letter-spacing: -.01em; }
+.overview { color: var(--muted); margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+.actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.btn { font-size: 14px; font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 10px; background: var(--text); color: var(--bg); }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+/* pick + toc */
+.pick { display: block; text-decoration: none; margin: 20px 0 12px; padding: 14px 16px; border-radius: 14px;
+  background: var(--me-bg); border: 1px solid var(--me-border); }
+.pick .label { font-size: 12.5px; font-weight: 800; color: var(--me); letter-spacing: .03em; }
+.pick .t { font-weight: 700; font-size: 17px; margin-top: 2px; }
+.pick .r { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.toc { list-style: none; margin: 0 0 8px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.toc li { display: flex; gap: 10px; padding: 5px 0; font-size: 14.5px; }
+.toc li + li { border-top: 1px dashed var(--border); }
+.toc a { text-decoration: none; }
+.toc .n { flex: none; width: 22px; height: 22px; border-radius: 6px; font-size: 12px; font-weight: 800; display: grid; place-items: center; color: #fff; }
+.toc .n.ai { background: var(--ai); } .toc .n.finance { background: var(--fin); } .toc .n.au { background: var(--au); }
+
+/* sections */
+.section-head { display: flex; align-items: baseline; gap: 10px; margin: 34px 2px 12px; }
+.section-head h2 { font-size: 19px; margin: 0; }
+.section-head .bar { flex: 1; height: 2px; background: var(--accent); opacity: .35; border-radius: 2px; }
+.section.ai { --accent: var(--ai); --accent-soft: var(--ai-soft); }
+.section.finance { --accent: var(--fin); --accent-soft: var(--fin-soft); }
+.section.au { --accent: var(--au); --accent-soft: var(--au-soft); }
+
+/* cards */
+.card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 18px 18px 14px; margin-bottom: 14px; box-shadow: var(--shadow); break-inside: avoid; }
+.card.is-pick { border-color: var(--me-border); }
+.ribbon { position: absolute; top: -10px; right: 14px; font-size: 12px; font-weight: 800; padding: 3px 10px;
+  border-radius: 999px; background: var(--pick); color: #fff; }
+.card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-size: 13px; color: var(--muted); }
+.num { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-weight: 800;
+  font-size: 14px; color: #fff; background: var(--accent); }
+.org { font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; }
+.tag { color: var(--muted); }
+.card h3 { font-size: 19px; line-height: 1.4; margin: 10px 0 2px; }
+.card h3 a { text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.orig { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.summary { margin: 0 0 10px; }
+.points { list-style: none; padding: 0; margin: 0 0 12px; }
+.points li { position: relative; padding-left: 18px; margin: 4px 0; font-size: 15px; }
+.points li::before { content: ""; position: absolute; left: 3px; top: .72em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+.why { font-size: 14.5px; background: var(--surface-2); border-radius: 10px; padding: 9px 12px; margin: 0 0 12px; }
+.why b { color: var(--accent); }
+.me { border: 1.5px solid var(--me-border); background: var(--me-bg); border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; }
+.me-head { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 800; color: var(--me); }
+.dots { letter-spacing: 2px; font-size: 12px; }
+.me-point { font-weight: 700; font-size: 16px; margin: 6px 0 6px; }
+.me-point span { background: linear-gradient(transparent 58%, var(--mark) 58%); }
+.me ul { margin: 0; padding: 0; list-style: none; }
+.me li { font-size: 14.5px; padding-left: 20px; position: relative; margin: 3px 0; }
+.me li::before { content: "↳"; position: absolute; left: 2px; color: var(--me); font-weight: 700; }
+.skills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.skill { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--me-border); }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+.links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+
+/* closing */
+.closing { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-top: 30px; break-inside: avoid; }
+.closing h2 { font-size: 17px; margin: 0 0 6px; }
+.closing section + section { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border); }
+.closing p { margin: 0; }
+.todo { list-style: none; padding: 0; margin: 0; }
+.todo li { padding-left: 26px; position: relative; margin: 6px 0; }
+.todo li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--fin); }
+.term { font-weight: 800; color: var(--ai); }
+.watch { list-style: none; padding: 0; margin: 0; }
+.watch li { display: flex; gap: 10px; margin: 4px 0; }
+.watch .d { flex: none; font-weight: 700; color: var(--me); min-width: 74px; }
+.hashtags { color: var(--muted); font-size: 13px; margin-top: 18px; }
+footer { color: var(--muted); font-size: 12.5px; margin-top: 26px; text-align: center; line-height: 1.7; }
+
+@media (max-width: 520px) {
+  h1 { font-size: 23px; }
+  .card { padding: 16px 14px 12px; }
+  .card h3 { font-size: 17.5px; }
+}
+@page { size: A4; margin: 12mm 11mm; }
+@media print {
+  :root { --bg: #fff; --surface: #fff; --surface-2: #f3f4f8; --text: #171b26; --muted: #5f6678; --border: #dfe2ea;
+    --ai: #4f46e5; --ai-soft: #eef0ff; --fin: #0a8a66; --fin-soft: #e6f6f0; --au: #c2410c; --au-soft: #fff1e8; --me: #9a5b00; --me-bg: #fff8e8;
+    --me-border: #f2b23a; --mark: #ffe28a; --pick: #d97706; --shadow: none; }
+  body { font-size: 12.5px; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wrap { max-width: none; padding: 0; }
+  .actions { display: none; }
+  h1 { font-size: 21px; margin: 8px 0 6px; }
+  .pick { margin: 12px 0 8px; padding: 10px 14px; }
+  .toc li { padding: 3px 0; font-size: 13px; }
+  .section-head { margin: 18px 2px 8px; break-after: avoid; }
+  /* let cards flow across pages (no half-empty pages) but keep each block whole */
+  .card { break-inside: auto; padding: 14px 16px 10px; margin-bottom: 10px; }
+  .card-top, .card h3, .orig { break-after: avoid; }
+  .card h3 { font-size: 15.5px; margin-top: 6px; }
+  .summary, .points, .why, .me, .links, .closing section { break-inside: avoid; }
+  .points li, .why, .me li { font-size: 12px; }
+  .me { padding: 10px 12px; }
+  .me-point { font-size: 13px; }
+  .closing { break-inside: auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">☀️ FINAI 모닝 브리핑</div>
+    <div class="date">2026년 12월 17일 (목)</div>
+    <h1>AI 에이전트가 화면·계좌를 직접 다루고, 감독 규칙도 함께 강해짐</h1>
+    <p class="overview">OpenAI Skydive와 Nubank for AI처럼 에이전트가 컴퓨터 화면과 은행 계좌를 직접 다루는 단계에 들어섬. 이와 함께 SEC(재무보고 책임), 호주 OAIC(자동화 의사결정 공개), Anthropic(외부 평가자 상주)이 &#39;사람의 책임과 투명성&#39; 규칙을 내놓고 있음.</p>
+    <div class="chips">
+      <span class="chip">🔎 검색 2시간 13분 · 탐색 19회 · 검색어 100개 · 출처 91곳 → 후보 46건</span>
+      <span class="chip">✨ 엄선 7건</span>
+    </div>
+    <div class="actions">
+<a class="btn" href="brief.pdf" download>📄 PDF 다운로드</a><a class="btn ghost" href="../">🗂 지난 브리핑</a>    </div>
+  </header>
+
+  <a class="pick" href="#item-7">
+    <div class="label">🏆 오늘의 PICK · 나에게 가장 중요한 1건</div>
+    <div class="t">7. 호주, AI 자동화 의사결정 공개 의무 12월 10일 시행</div>
+<div class="r">멜버른에서 일자리를 찾는 재무+AI 전공자에게 지금 시행 중인 호주 규제로, 은행·보험·Big 4 AI 거버넌스 직무와 바로 이어짐.</div>  </a>
+
+  <ol class="toc">
+    <li><span class="n ai">1</span><a href="#item-1">🖱️ OpenAI, 화면 보고 직접 조작하는 &#39;Skydive&#39; 출시</a></li>
+    <li><span class="n ai">2</span><a href="#item-2">🛡️ 구글, 첫 사이버보안 전용 모델 &#39;Gemini Titanium&#39; 공개</a></li>
+    <li><span class="n ai">3</span><a href="#item-3">⚖️ Anthropic, &#39;외부 평가기관 AI 랩 상주&#39; 법제화 제안</a></li>
+    <li><span class="n finance">4</span><a href="#item-4">🏦 Nubank, ChatGPT 등 외부 AI에 계좌 조회·결제 준비 개방</a></li>
+    <li><span class="n finance">5</span><a href="#item-5">💳 재무 자동화 핀테크 Ramp, $30억 유치로 기업가치 $780억</a></li>
+    <li><span class="n finance">6</span><a href="#item-6">📑 美 SEC &#34;AI로 결산해도 내부통제·책임 원칙은 그대로&#34;</a></li>
+    <li><span class="n au">7</span><a href="#item-7">🇦🇺 호주, AI 자동화 의사결정 공개 의무 12월 10일 시행</a></li>
+  </ol>
+
+  <div class="section ai">
+    <div class="section-head"><h2>🤖 PART 1 · AI 기술·업계</h2><span class="bar"></span></div>
+    <article class="card" id="item-1">
+      <div class="card-top">
+        <span class="num">1</span>
+        <span class="org">🖱️ OpenAI</span>
+        <span>OpenAI · 12/14</span>
+<span class="tag">#컴퓨터 사용</span><span class="tag">#에이전트</span><span class="tag">#ChatGPT</span>      </div>
+      <h3><a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">OpenAI, 화면 보고 직접 조작하는 &#39;Skydive&#39; 출시</a></h3>
+<p class="orig">Meet Skydive</p>      <p class="summary">OpenAI가 맥용 ChatGPT 데스크톱 앱에 음성·텍스트로 컴퓨터를 조작하는 Skydive를 공개함. 스크린샷을 반복해서 보내던 방식 대신 화면을 실시간 영상으로 스트리밍해, 기존 컴퓨터 사용(computer use) 기능보다 훨씬 빨라짐.</p>
+      <ul class="points"><li>GPT-6 계열 기반, 화면 영상·음성을 모델에 직접 스트리밍함</li><li>응답 속도 Default 17배, Fastest 26배 빨라짐</li><li>OSWorld 2.1 과제당 약 11분→2분, 정확도는 비슷함</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 컴퓨터 사용 에이전트가 &#39;느린 데모&#39;에서 실제 업무에 쓸 만한 속도로 올라옴. 앱 사이를 오가는 반복 사무 작업 자동화 경쟁이 본격화됨.</p>      <div class="links">
+        <a href="https://openai.com/index/meet-skydive/" target="_blank" rel="noopener">원문 보기 ↗</a>
+      </div>
+    </article>
+    <article class="card" id="item-2">
+      <div class="card-top">
+        <span class="num">2</span>
+        <span class="org">🛡️ Google</span>
+        <span>Google Blog · 12/16</span>
+<span class="tag">#사이버보안</span><span class="tag">#Gemini</span><span class="tag">#제한 배포</span>      </div>
+      <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener">구글, 첫 사이버보안 전용 모델 &#39;Gemini Titanium&#39; 공개</a></h3>
+<p class="orig">Advancing frontier cyber defense with Gemini Titanium</p>      <p class="summary">구글이 취약점 탐지·익스플로잇·패치 등에 특화한 첫 사이버보안 프런티어 모델 Gemini Titanium을 공개함. 일반 공개 대신 새 Fairwind Beacon 등급을 통해 심사를 통과한 기관에만 제공함.</p>
+      <ul class="points"><li>취약점 탐지·모의해킹·리버싱·SecOps 등 7개 영역에 특화됨</li><li>SEC-bench Pro 92.2%, SRE-Bench 99.2% (구글 발표치)</li><li>연구자 5팀이 48시간 만에 제로데이 100건 이상 보고함</li></ul>
+<p class="why"><b>💡 왜 중요?</b> OpenAI GPT Astra, Anthropic Claude Fable에 이어 구글도 보안 특화 모델을 내놓음. 강력한 보안 AI는 심사를 거친 기관에만 &#39;통제된 배포&#39;를 하는 방식이 표준이 되어 감.</p>      <div class="links">
+        <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/" target="_blank" rel="noopener">TechCrunch 보도 ↗</a>      </div>
+    </article>
+    <article class="card" id="item-3">
+      <div class="card-top">
+        <span class="num">3</span>
+        <span class="org">⚖️ Anthropic</span>
+        <span>Anthropic · 12/15</span>
+<span class="tag">#AI 안전</span><span class="tag">#규제</span><span class="tag">#외부 검증</span>      </div>
+      <h3><a href="https://www.anthropic.com/news/policy-principles-embedded-evaluators" target="_blank" rel="noopener">Anthropic, &#39;외부 평가기관 AI 랩 상주&#39; 법제화 제안</a></h3>
+<p class="orig">Policy principles for embedding independent evaluators in frontier AI companies</p>      <p class="summary">Anthropic이 독립 검증기관(IVO)이 프런티어 AI 기업 내부에 상주하며 모델을 평가하도록 의무화하는 법의 원칙을 제안함. 기업의 자체 안전 선언 대신 내부 안전팀과 비슷한 수준의 접근권을 가진 외부 평가를 요구하고, 2027년 입법을 촉구함.</p>
+      <ul class="points"><li>10^25 FLOPs 초과 모델, 매출·지출 기준 넘는 개발사가 대상임</li><li>통제 상실·AI 연구 자동화 위험을 최우선으로 평가함</li><li>보고서는 공개, 불리한 결과를 가리는 편집은 금지됨</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 같은 주에 4개 주 법무장관 소송과 OpenAI의 감독기구 제안까지 나오며 &#39;외부 검증&#39; 압박이 커짐. 회계감사처럼 AI에도 독립 검증 체계가 생길 수 있음.</p>      <div class="links">
+        <a href="https://www.anthropic.com/news/policy-principles-embedded-evaluators" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/" target="_blank" rel="noopener">TechCrunch: 전직 연구원 안전기준 의혹 ↗</a>      </div>
+    </article>
+  </div>
+  <div class="section finance">
+    <div class="section-head"><h2>💰 PART 2 · AI × 재무·금융</h2><span class="bar"></span></div>
+    <article class="card" id="item-4">
+      <div class="card-top">
+        <span class="num">4</span>
+        <span class="org">🏦 Nubank</span>
+        <span>The Paypers · 12/14</span>
+<span class="tag">#에이전틱 뱅킹</span><span class="tag">#오픈뱅킹</span><span class="tag">#Pix</span>      </div>
+      <h3><a href="https://thepaypers.com/payments/news/nubank-launches-nubank-for-ai-to-connect-accounts-with-ai-agents" target="_blank" rel="noopener">Nubank, ChatGPT 등 외부 AI에 계좌 조회·결제 준비 개방</a></h3>
+<p class="orig">Nubank lets customers in Brazil connect AI agents</p>      <p class="summary">브라질 디지털은행 Nubank가 고객이 ChatGPT 같은 외부 AI 비서를 계좌에 연결하는 &#39;Nubank for AI&#39;를 출시함. AI는 잔액·거래내역을 조회하고 제휴 온라인몰의 Pix 결제 요청을 준비할 수 있지만, 결제마다 고객이 앱에서 직접 승인해야 함.</p>
+      <ul class="points"><li>조회 권한: 잔액·거래·청구서·카드 한도 보고 지출 분류함</li><li>결제 준비 권한: 제휴 온라인몰 Pix 결제 요청까지만 만듦</li><li>Croma·Ultravioleta 고객 일부부터 시작, 나머지는 대기 등록함</li></ul>
+<p class="why"><b>💡 왜 중요?</b> JPMorgan·BofA 등 미국 대형은행은 제3자 에이전트의 예금계좌 접근을 막는데, Nubank는 권한·한도·승인을 걸고 문을 염. &#39;고객의 AI&#39;가 은행 채널이 되는 에이전틱 뱅킹(agentic banking)의 첫 실전 모델임.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 4/5">●●●●○</span></div>
+        <p class="me-point"><span>권한 범위·사람 승인·감사 로그를 갖춘 Nubank 구조는 그대로 따라 만들어 볼 만한 포트폴리오 설계도임</span></p>
+<ul><li>MCP 서버로 읽기 전용 거래 조회 도구 만들기</li><li>결제 단계에 사람 승인(HITL) 단계 넣기</li><li>호주 CDR(오픈뱅킹)과 권한 모델 비교하기</li></ul><div class="skills"><span class="skill">MCP</span><span class="skill">Human-in-the-loop</span><span class="skill">Open Banking/CDR</span><span class="skill">Access control</span></div>      </div>
+      <div class="links">
+        <a href="https://thepaypers.com/payments/news/nubank-launches-nubank-for-ai-to-connect-accounts-with-ai-agents" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://tecnoblog.net/noticias/nubank-libera-chatgpt-claude-e-outros-agentes-de-ia-direto-na-conta" target="_blank" rel="noopener">Tecnoblog 보도(포르투갈어) ↗</a><a href="https://www.unite.ai/nubank-rolls-out-ai-agent-access-for-account-queries-and-pix-payments/" target="_blank" rel="noopener">Unite.AI 보도 ↗</a>      </div>
+    </article>
+    <article class="card" id="item-5">
+      <div class="card-top">
+        <span class="num">5</span>
+        <span class="org">💳 Ramp</span>
+        <span>TechCrunch · 12/16</span>
+<span class="tag">#핀테크</span><span class="tag">#경비 자동화</span><span class="tag">#투자</span>      </div>
+      <h3><a href="https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/" target="_blank" rel="noopener">재무 자동화 핀테크 Ramp, $30억 유치로 기업가치 $780억</a></h3>
+<p class="orig">Ramp&#39;s valuation nearly doubles in 6 months with $3B raise</p>      <p class="summary">법인카드·경비관리·재무 자동화 핀테크 Ramp가 Coatue 주도로 $30억을 유치해 기업가치 $780억을 인정받음. 6월 $440억 이후 6개월 만에 가치가 거의 두 배가 됐고, 투자금은 AI 도구 확장에 씀.</p>
+      <ul class="points"><li>Coatue 주도, Thrive·Founders Fund·TPG 참여, 올해 3번째 라운드</li><li>연말 연환산 매출 $25억, 현금흐름 흑자 전망</li><li>코딩 에이전트 Inspect가 지난달 사내 PR의 74%를 작성함</li></ul>
+<p class="why"><b>💡 왜 중요?</b> AP(매입채무)·경비·지출 통제 같은 재무팀 업무 자동화가 가장 비싼 핀테크 테마임이 확인됨. 연 결제액 $3,500억 이상, 고객 10만 곳 규모로 &#39;재무 운영 소프트웨어 + AI&#39;의 시장성을 보여 줌.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 4/5">●●●●○</span></div>
+        <p class="me-point"><span>경비 정산·AP 실무 경험은 Ramp류 재무 자동화 제품의 문제 정의에 그대로 쓰이는 강점임</span></p>
+<ul><li>Ramp·Brex 경비 자동화 기능 데모 비교하기</li><li>영수증-카드거래 자동 매칭 미니 프로젝트 만들기</li><li>작업별 모델 라우팅으로 비용 비교 실험하기</li></ul><div class="skills"><span class="skill">Spend management</span><span class="skill">AP automation</span><span class="skill">Model routing</span><span class="skill">LLM cost optimization</span></div>      </div>
+      <div class="links">
+        <a href="https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://techcrunch.com/2026/10/15/ramp-reaches-60b-valuation-as-it-pushes-deeper-into-ai" target="_blank" rel="noopener">TechCrunch: 10월 $600억 라운드 ↗</a>      </div>
+    </article>
+    <article class="card" id="item-6">
+      <div class="card-top">
+        <span class="num">6</span>
+        <span class="org">📑 SEC / DOJ</span>
+        <span>U.S. SEC · 12/3</span>
+<span class="tag">#ICFR</span><span class="tag">#SOX</span><span class="tag">#감사</span>      </div>
+      <h3><a href="https://www.sec.gov/newsroom/speeches-statements/hohl-statement-responsible-use-of-super-intelligence-in-financial-reporting-the-guiding-principles-still-hold-120326" target="_blank" rel="noopener">美 SEC &#34;AI로 결산해도 내부통제·책임 원칙은 그대로&#34;</a></h3>
+<p class="orig">Responsible Use of Super Intelligence in Financial Reporting: The Guiding Principles Still Hold</p>      <p class="summary">SEC 수석회계사 Kurt Hohl이 AI가 회계 업무를 해도 SOX·재무보고 내부통제(ICFR) 원칙은 그대로 적용되고, 책임은 경영진에게 있다는 성명을 냈음. 이달 DOJ 메모와 함께 CFO Dive가 12월 15일 정리하면서 &#39;기존 법으로 AI 리스크를 다룬다&#39;는 미국 당국의 공통 기조가 드러남.</p>
+      <ul class="points"><li>SOX·SEC 2007 ICFR 지침·COSO 2013 그대로 적용, 새 의무는 없음</li><li>직원이 AI 결과를 재검토한다고 ICFR 범위에서 빠지지는 않음</li><li>DOJ: 설명 안 되는 매출 증가·비용 감소 점검 여부를 확인함</li></ul>
+<p class="why"><b>💡 왜 중요?</b> AI 결산·보고 도구도 내부통제 대상이고 책임은 공급업체에 넘길 수 없다는 점이 명확해짐. 미국 상장사와 감사인은 AI가 어떤 권한을 받았고 위험을 어떻게 처리했는지 문서로 남겨야 함.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 5/5">●●●●●</span></div>
+        <p class="me-point"><span>회계 실무와 AI를 함께 아는 사람이 가장 먼저 필요한 일인 &#39;AI 도구 ICFR 통제 설계&#39;의 기준 문서임</span></p>
+<ul><li>성명에 실린 감사위원회 질문 목록 읽기</li><li>AI 결산 도구용 통제 매트릭스(RCM) 만들기</li><li>AI 권한·로그·예외 처리 문서 템플릿 만들기</li></ul><div class="skills"><span class="skill">ICFR/SOX</span><span class="skill">COSO 2013</span><span class="skill">AI audit</span><span class="skill">Model risk management</span></div>      </div>
+      <div class="links">
+        <a href="https://www.sec.gov/newsroom/speeches-statements/hohl-statement-responsible-use-of-super-intelligence-in-financial-reporting-the-guiding-principles-still-hold-120326" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://www.cfodive.com/news/federal-agencies-existing-laws-address-corporate-ai-risks/877330/" target="_blank" rel="noopener">CFO Dive: SEC·DOJ·FTC 정리(12/15) ↗</a><a href="https://www.justice.gov/opa/media/1475421/dl?inline" target="_blank" rel="noopener">DOJ AI 컴플라이언스 메모 ↗</a>      </div>
+    </article>
+  </div>
+  <div class="section au">
+    <div class="section-head"><h2>🇦🇺 PART 3 · 호주 소식</h2><span class="bar"></span></div>
+    <article class="card is-pick" id="item-7">
+<span class="ribbon">🏆 PICK</span>      <div class="card-top">
+        <span class="num">7</span>
+        <span class="org">🇦🇺 OAIC (호주 개인정보위원회)</span>
+        <span>OAIC · 12/10</span>
+<span class="tag">#Privacy Act</span><span class="tag">#ADM</span><span class="tag">#AI 거버넌스</span>      </div>
+      <h3><a href="https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data" target="_blank" rel="noopener">호주, AI 자동화 의사결정 공개 의무 12월 10일 시행</a></h3>
+<p class="orig">New AI transparency rule gives Australians greater control over their data</p>      <p class="summary">개정 Privacy Act의 자동화 의사결정(ADM) 투명성 의무(APP 1.7~1.9)가 2026년 12월 10일 시행됨. 앞으로 기업은 개인정보를 써서 사람에게 중대한 영향을 주는 결정을 프로그램이 내리거나 실질적으로 도왔다면, 그 사실을 개인정보처리방침에 밝혀야 함.</p>
+      <ul class="points"><li>근거: Privacy and Other Legislation Amendment Act 2024</li><li>규칙 기반 SW·ML·생성형 AI 모두 &#39;컴퓨터 프로그램&#39;으로 봄</li><li>대출·신용 승인, 보험 적격 판단은 일반적으로 대상임</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 호주 은행·보험사·연기금(super)은 신용평가·심사 모델을 목록으로 만들고 공시해야 함. 사람이 최종 서명해도 그것만으로는 대상에서 빠지지 않아, 검토 과정을 문서로 남기는 AI 거버넌스 업무가 늘어남.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 5/5">●●●●●</span></div>
+        <p class="me-point"><span>ADM 목록 작성·공시 문구·검토 기록은 재무 지식과 AI 지식이 함께 필요한 일로, 호주 Big 4·은행의 AI 거버넌스 직무와 바로 연결됨</span></p>
+<ul><li>4대 은행 개인정보처리방침의 ADM 문구 비교하기</li><li>ADM 인벤토리 엑셀 템플릿 만들어 보기</li><li>Big 4 호주 AI 거버넌스 채용공고 키워드 정리하기</li></ul><div class="skills"><span class="skill">AI governance</span><span class="skill">Privacy Act/APP</span><span class="skill">Explainability</span><span class="skill">Model inventory</span></div>      </div>
+      <div class="links">
+        <a href="https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://ia.acs.org.au/article/2026/businesses-forced-to-reveal-when-ai-makes-decisions.html" target="_blank" rel="noopener">ACS Information Age: 시행일 보도 ↗</a><a href="https://www.allens.com.au/insights-news/insights/2026/10/mandatory-automated-decision-making-disclosure-requirements-are-coming-key-takeaways-from-the-oaic-guidance/" target="_blank" rel="noopener">Allens: OAIC 가이드 핵심 정리 ↗</a>      </div>
+    </article>
+  </div>
+
+  <div class="closing">
+<section><h2>💬 오늘의 코멘트</h2><p>오늘 흐름의 핵심은 에이전트가 화면(Skydive)과 계좌(Nubank)를 직접 다루기 시작했고, 규제는 &#39;책임은 사람에게, 사용 사실은 공개&#39;로 답하고 있다는 점임. SEC는 AI 결산 도구도 ICFR 대상이라고 했고, 호주 OAIC는 대출·보험 자동 결정을 공개하라고 함. 둘 다 AI에 어떤 권한을 주고, 사람이 무엇을 검토하고, 어떤 기록을 남기는지 설계하라는 요구임. 회계 내부통제 경험이 있는 AI 전공자는 이 설계를 맡기 좋은 위치에 있으니, 포트폴리오를 &#39;모델 성능&#39;보다 &#39;통제 가능한 에이전트&#39;에 맞추는 것이 유리함.</p></section><section><h2>✅ 오늘 해 볼 것</h2>
+      <ul class="todo"><li>SEC Hohl 성명 원문 읽고 5줄로 요약하기</li><li>호주 4대 은행 ADM 공시 문구 비교하기</li><li>MCP로 읽기 전용 가계부 조회 도구 만들기</li></ul></section><section><h2>📖 오늘의 용어</h2>
+      <p><span class="term">재무보고 내부통제 (ICFR)</span> — 재무제표 숫자가 정확하도록 회사가 갖춘 통제 장치임. 승인·대사·검토 절차가 대표적이며, SOX에 따라 경영진이 효과성을 확인해야 하고 SEC는 AI 도구도 이 범위에 들어간다고 봄.</p></section><div class="hashtags">#AI에이전트 #핀테크 #내부통제 #AI거버넌스 #호주개인정보법 #FinAI </div>  </div>
+
+  <footer>
+    FinAI 모닝 브리핑 · 2026-12-17 · 검색 2시간 13분 · 탐색 19회 · 검색어 100개 · 출처 91곳 → 후보 46건 → 엄선 7건<br>
+    Claude 구독으로 자동 검색·요약 · 수치와 세부 내용은 원문 링크에서 꼭 확인하세요.
+  </footer>
+</div>
+</body>
+</html>
