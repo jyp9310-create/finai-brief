@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinAI 모닝 브리핑 · 2026-12-22</title>
+<meta name="description" content="모델은 더 싸고 강해지고, 재무 AI의 관건은 &#39;검증&#39;으로">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FinAI 모닝 브리핑 · 2026년 12월 22일 (화)">
+<meta property="og:description" content="모델은 더 싸고 강해지고, 재무 AI의 관건은 &#39;검증&#39;으로">
+<meta property="og:image" content="https://jyp9310-create.github.io/finai-brief/2026-12-22/card.png">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://jyp9310-create.github.io/finai-brief/2026-12-22/"><style>
+:root {
+  --bg: #f5f6fa; --surface: #ffffff; --surface-2: #f0f2f8; --text: #171b26; --muted: #5f6678;
+  --border: #e2e5ee; --ai: #4f46e5; --ai-soft: #eef0ff; --fin: #0a8a66; --fin-soft: #e6f6f0; --au: #c2410c; --au-soft: #fff1e8;
+  --me: #9a5b00; --me-bg: #fff8e8; --me-border: #f2b23a; --mark: #ffe28a; --pick: #d97706;
+  --shadow: 0 1px 2px rgba(16,24,40,.05), 0 6px 20px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1016; --surface: #151a23; --surface-2: #1c2330; --text: #e9ecf3; --muted: #9ba3b4;
+    --border: #283041; --ai: #9496ff; --ai-soft: #222546; --fin: #3fd3a8; --fin-soft: #10302a;
+    --au: #fb923c; --au-soft: #3a2214;
+    --me: #fcc54a; --me-bg: #29220f; --me-border: #a77a1e; --mark: #6a5312; --pick: #fbbf24;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1016; --surface: #151a23; --surface-2: #1c2330; --text: #e9ecf3; --muted: #9ba3b4;
+  --border: #283041; --ai: #9496ff; --ai-soft: #222546; --fin: #3fd3a8; --fin-soft: #10302a;
+  --au: #fb923c; --au-soft: #3a2214;
+  --me: #fcc54a; --me-bg: #29220f; --me-border: #a77a1e; --mark: #6a5312; --pick: #fbbf24; --shadow: none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Noto Sans KR", "Segoe UI", sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+a { color: inherit; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 28px 16px 56px; }
+
+/* header */
+.masthead { padding: 4px 2px 18px; }
+.brand { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
+.date { font-size: 14px; color: var(--muted); margin-top: 2px; }
+h1 { font-size: 27px; line-height: 1.35; margin: 14px 0 10px; letter-spacing: -.01em; }
+.overview { color: var(--muted); margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+.actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.btn { font-size: 14px; font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 10px; background: var(--text); color: var(--bg); }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+/* pick + toc */
+.pick { display: block; text-decoration: none; margin: 20px 0 12px; padding: 14px 16px; border-radius: 14px;
+  background: var(--me-bg); border: 1px solid var(--me-border); }
+.pick .label { font-size: 12.5px; font-weight: 800; color: var(--me); letter-spacing: .03em; }
+.pick .t { font-weight: 700; font-size: 17px; margin-top: 2px; }
+.pick .r { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.toc { list-style: none; margin: 0 0 8px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.toc li { display: flex; gap: 10px; padding: 5px 0; font-size: 14.5px; }
+.toc li + li { border-top: 1px dashed var(--border); }
+.toc a { text-decoration: none; }
+.toc .n { flex: none; width: 22px; height: 22px; border-radius: 6px; font-size: 12px; font-weight: 800; display: grid; place-items: center; color: #fff; }
+.toc .n.ai { background: var(--ai); } .toc .n.finance { background: var(--fin); } .toc .n.au { background: var(--au); }
+
+/* sections */
+.section-head { display: flex; align-items: baseline; gap: 10px; margin: 34px 2px 12px; }
+.section-head h2 { font-size: 19px; margin: 0; }
+.section-head .bar { flex: 1; height: 2px; background: var(--accent); opacity: .35; border-radius: 2px; }
+.section.ai { --accent: var(--ai); --accent-soft: var(--ai-soft); }
+.section.finance { --accent: var(--fin); --accent-soft: var(--fin-soft); }
+.section.au { --accent: var(--au); --accent-soft: var(--au-soft); }
+
+/* cards */
+.card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 18px 18px 14px; margin-bottom: 14px; box-shadow: var(--shadow); break-inside: avoid; }
+.card.is-pick { border-color: var(--me-border); }
+.ribbon { position: absolute; top: -10px; right: 14px; font-size: 12px; font-weight: 800; padding: 3px 10px;
+  border-radius: 999px; background: var(--pick); color: #fff; }
+.card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-size: 13px; color: var(--muted); }
+.num { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-weight: 800;
+  font-size: 14px; color: #fff; background: var(--accent); }
+.org { font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; }
+.tag { color: var(--muted); }
+.card h3 { font-size: 19px; line-height: 1.4; margin: 10px 0 2px; }
+.card h3 a { text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.orig { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.summary { margin: 0 0 10px; }
+.points { list-style: none; padding: 0; margin: 0 0 12px; }
+.points li { position: relative; padding-left: 18px; margin: 4px 0; font-size: 15px; }
+.points li::before { content: ""; position: absolute; left: 3px; top: .72em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+.why { font-size: 14.5px; background: var(--surface-2); border-radius: 10px; padding: 9px 12px; margin: 0 0 12px; }
+.why b { color: var(--accent); }
+.me { border: 1.5px solid var(--me-border); background: var(--me-bg); border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; }
+.me-head { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 800; color: var(--me); }
+.dots { letter-spacing: 2px; font-size: 12px; }
+.me-point { font-weight: 700; font-size: 16px; margin: 6px 0 6px; }
+.me-point span { background: linear-gradient(transparent 58%, var(--mark) 58%); }
+.me ul { margin: 0; padding: 0; list-style: none; }
+.me li { font-size: 14.5px; padding-left: 20px; position: relative; margin: 3px 0; }
+.me li::before { content: "↳"; position: absolute; left: 2px; color: var(--me); font-weight: 700; }
+.skills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.skill { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--me-border); }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+.links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+
+/* closing */
+.closing { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-top: 30px; break-inside: avoid; }
+.closing h2 { font-size: 17px; margin: 0 0 6px; }
+.closing section + section { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border); }
+.closing p { margin: 0; }
+.todo { list-style: none; padding: 0; margin: 0; }
+.todo li { padding-left: 26px; position: relative; margin: 6px 0; }
+.todo li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--fin); }
+.term { font-weight: 800; color: var(--ai); }
+.watch { list-style: none; padding: 0; margin: 0; }
+.watch li { display: flex; gap: 10px; margin: 4px 0; }
+.watch .d { flex: none; font-weight: 700; color: var(--me); min-width: 74px; }
+.hashtags { color: var(--muted); font-size: 13px; margin-top: 18px; }
+footer { color: var(--muted); font-size: 12.5px; margin-top: 26px; text-align: center; line-height: 1.7; }
+
+@media (max-width: 520px) {
+  h1 { font-size: 23px; }
+  .card { padding: 16px 14px 12px; }
+  .card h3 { font-size: 17.5px; }
+}
+@page { size: A4; margin: 12mm 11mm; }
+@media print {
+  :root { --bg: #fff; --surface: #fff; --surface-2: #f3f4f8; --text: #171b26; --muted: #5f6678; --border: #dfe2ea;
+    --ai: #4f46e5; --ai-soft: #eef0ff; --fin: #0a8a66; --fin-soft: #e6f6f0; --au: #c2410c; --au-soft: #fff1e8; --me: #9a5b00; --me-bg: #fff8e8;
+    --me-border: #f2b23a; --mark: #ffe28a; --pick: #d97706; --shadow: none; }
+  body { font-size: 12.5px; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wrap { max-width: none; padding: 0; }
+  .actions { display: none; }
+  h1 { font-size: 21px; margin: 8px 0 6px; }
+  .pick { margin: 12px 0 8px; padding: 10px 14px; }
+  .toc li { padding: 3px 0; font-size: 13px; }
+  .section-head { margin: 18px 2px 8px; break-after: avoid; }
+  /* let cards flow across pages (no half-empty pages) but keep each block whole */
+  .card { break-inside: auto; padding: 14px 16px 10px; margin-bottom: 10px; }
+  .card-top, .card h3, .orig { break-after: avoid; }
+  .card h3 { font-size: 15.5px; margin-top: 6px; }
+  .summary, .points, .why, .me, .links, .closing section { break-inside: avoid; }
+  .points li, .why, .me li { font-size: 12px; }
+  .me { padding: 10px 12px; }
+  .me-point { font-size: 13px; }
+  .closing { break-inside: auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">☀️ FINAI 모닝 브리핑</div>
+    <div class="date">2026년 12월 22일 (화)</div>
+    <h1>모델은 더 싸고 강해지고, 재무 AI의 관건은 &#39;검증&#39;으로</h1>
+    <p class="overview">OpenAI는 선별 파트너용 GPT-Ada와 보안 특화 GPT-6.2 Cyber를, Google은 저가·고속 모델 Gemini Helium을 내놓음. 재무 쪽에서는 AI 에이전트가 결산·대사·O2C 업무에 본격적으로 들어오고 있고, 동시에 AI가 만든 재무 결과를 어떻게 검증할지 정하는 표준 논의가 시작됨.</p>
+    <div class="chips">
+      <span class="chip">🔎 검색 44분 · 탐색 1회 · 검색어 6개 · 출처 8곳 → 후보 5건</span>
+      <span class="chip">✨ 엄선 7건</span>
+    </div>
+    <div class="actions">
+<a class="btn" href="brief.pdf" download>📄 PDF 다운로드</a><a class="btn ghost" href="../">🗂 지난 브리핑</a>    </div>
+  </header>
+
+  <a class="pick" href="#item-5">
+    <div class="label">🏆 오늘의 PICK · 나에게 가장 중요한 1건</div>
+    <div class="t">5. 감사테크 7개사, &#39;AI 재무 결과 검증&#39; 연합 출범</div>
+<div class="r">AI가 만든 재무 결과를 검증하는 기준은 회계 실무와 AI 평가 역량이 동시에 필요한 분야라, 이 독자의 커리어 목표에 가장 직접 맞닿아 있음.</div>  </a>
+
+  <ol class="toc">
+    <li><span class="n ai">1</span><a href="#item-1">🚀 OpenAI, 선별 파트너 전용 &#39;Voyager&#39;·GPT-Ada 공개</a></li>
+    <li><span class="n ai">2</span><a href="#item-2">⚡ Google, 저가·고속 모델 Gemini Helium 출시</a></li>
+    <li><span class="n ai">3</span><a href="#item-3">🛡️ OpenAI, 취약점 공략·패치 특화 GPT-6.2 Cyber</a></li>
+    <li><span class="n finance">4</span><a href="#item-4">🏗️ Cognizant, Oracle에 OpenAI 결합한 재무 에이전트 출시</a></li>
+    <li><span class="n finance">5</span><a href="#item-5">✅ 감사테크 7개사, &#39;AI 재무 결과 검증&#39; 연합 출범</a></li>
+    <li><span class="n finance">6</span><a href="#item-6">📒 AI 네이티브 ERP Lensing, 결산·대사 에이전트 7종 출시</a></li>
+    <li><span class="n au">7</span><a href="#item-7">🏦 CBA, 엔지니어 80%가 매일 AI 사용… 코드 변경 최대 3배</a></li>
+  </ol>
+
+  <div class="section ai">
+    <div class="section-head"><h2>🤖 PART 1 · AI 기술·업계</h2><span class="bar"></span></div>
+    <article class="card" id="item-1">
+      <div class="card-top">
+        <span class="num">1</span>
+        <span class="org">🚀 OpenAI</span>
+        <span>OpenAI · 12/21</span>
+<span class="tag">#OpenAI</span><span class="tag">#GPT-Ada</span><span class="tag">#프론티어 모델</span>      </div>
+      <h3><a href="https://openai.com/index/voyager/" target="_blank" rel="noopener">OpenAI, 선별 파트너 전용 &#39;Voyager&#39;·GPT-Ada 공개</a></h3>
+<p class="orig">Introducing OpenAI Voyager (GPT-Ada)</p>      <p class="summary">OpenAI가 선별된 기업·연구기관에 최신 역량을 먼저 열어 주는 프로그램 Voyager를 시작했고, 첫 모델은 GPT-Ada임. Codex, API, 파트너 플랫폼에서 쓸 수 있지만 사용 목적(use case)을 심사해 소수 파트너에게만 접근을 허용함.</p>
+      <ul class="points"><li>RISC-V CPU 설계 90%가 기준 통과, 처리량 5.0배(Astra 2.1배)</li><li>GDPx 37.1점으로 Claude Fable 5.2(15.6점)의 2배 이상</li><li>사이버보안 &#39;Critical&#39; 등급이라 일반 공개 없이 파트너만 사용</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 최상위 모델을 일반 출시하지 않고 파트너에게만 여는 &#39;게이트형 배포&#39;가 자리 잡는 중임. 이렇게 되면 최첨단 역량을 쓸 수 있는 곳이 대형 파트너로 몰릴 수 있음.</p>      <div class="links">
+        <a href="https://openai.com/index/voyager/" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://openai.com/index/gpt-ada-physics/" target="_blank" rel="noopener">GPT-Ada 물리학 성과 (OpenAI) ↗</a>      </div>
+    </article>
+    <article class="card" id="item-2">
+      <div class="card-top">
+        <span class="num">2</span>
+        <span class="org">⚡ Google</span>
+        <span>Google Blog · 12/18</span>
+<span class="tag">#Google</span><span class="tag">#Gemini</span><span class="tag">#API 가격</span>      </div>
+      <h3><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">Google, 저가·고속 모델 Gemini Helium 출시</a></h3>
+<p class="orig">Introducing Gemini Helium</p>      <p class="summary">Google이 대량 작업, 병렬 서브에이전트(subagent), 일상 작업용 모델 Gemini Helium을 출시함. Gemini Hydrogen과 같은 수준의 성능을 출력 토큰은 40% 넘게 덜 쓰면서 내고, 코딩은 최대 2배 빠름.</p>
+      <ul class="points"><li>입력 100만 토큰당 $1.50, 출력 $7.50, 컨텍스트 100만 토큰</li><li>AA 지능 지수 55점(Hydrogen 50), GraphWalks 86.8%</li><li>Gemini API(gemini-helium)·AI Studio·Antigravity·Gemini 앱에서 사용 가능</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 에이전트를 여러 개 동시에 돌리는 구조에서는 단가와 속도가 곧 경쟁력이라, 중간급 &#39;주력 모델&#39; 경쟁이 더 치열해짐.</p>      <div class="links">
+        <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://venturebeat.com/technology/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second" target="_blank" rel="noopener">VentureBeat 보도 ↗</a>      </div>
+    </article>
+    <article class="card" id="item-3">
+      <div class="card-top">
+        <span class="num">3</span>
+        <span class="org">🛡️ OpenAI</span>
+        <span>OpenAI · 12/21</span>
+<span class="tag">#사이버보안</span><span class="tag">#OpenAI</span><span class="tag">#Daybreak</span>      </div>
+      <h3><a href="https://openai.com/index/introducing-gpt-6-2-cyber/" target="_blank" rel="noopener">OpenAI, 취약점 공략·패치 특화 GPT-6.2 Cyber</a></h3>
+<p class="orig">Introducing GPT-6.2 Cyber</p>      <p class="summary">OpenAI가 취약점 공략(exploit)을 찾고 패치하는 데 가장 강하다고 밝힌 GPT-6.2 Cyber를 공개함. 보안 프로그램 Daybreak Red 고객에게 Amazon Bedrock 등으로 제공하고, 내년에 방어자(defender) 접근을 넓힐 계획임.</p>
+      <ul class="points"><li>ExploitBench Plus 82.7%(Gemini Titanium 63.5%, Mythos 5.2 36.5%)</li><li>Daybreak Red 전체 고객에게 거절이 적은 GPT-6.3 Astra도 제공</li><li>바이너리 스캐닝(binary scanning) 비공개 프리뷰, 암호 분야 파일럿도 준비 중</li></ul>
+<p class="why"><b>💡 왜 중요?</b> AI 공격 역량이 커지면서 금융권 같은 핵심 인프라는 방어용 AI 도입을 서둘러야 하는 상황임.</p>      <div class="links">
+        <a href="https://openai.com/index/introducing-gpt-6-2-cyber/" target="_blank" rel="noopener">원문 보기 ↗</a>
+      </div>
+    </article>
+  </div>
+  <div class="section finance">
+    <div class="section-head"><h2>💰 PART 2 · AI × 재무·금융</h2><span class="bar"></span></div>
+    <article class="card" id="item-4">
+      <div class="card-top">
+        <span class="num">4</span>
+        <span class="org">🏗️ Cognizant</span>
+        <span>FF News · 12/21</span>
+<span class="tag">#ERP</span><span class="tag">#에이전틱 AI</span><span class="tag">#FP&amp;A</span>      </div>
+      <h3><a href="https://ffnews.com/news/cognizant-brings-openai-to-enterprise-finance-teams-with-the-launch-of-agentic-f-62c2283e" target="_blank" rel="noopener">Cognizant, Oracle에 OpenAI 결합한 재무 에이전트 출시</a></h3>
+<p class="orig">Cognizant Launches Agentic Finance Transformation to Supercharge Oracle Cloud with OpenAI</p>      <p class="summary">Cognizant가 Oracle Applications·OCI와 Oracle Marketplace의 OpenAI 모델을 연결한 &#39;Agentic Finance Transformation for Oracle&#39;을 출시함. 회사 정책과 통제(control) 범위 안에서 AI 에이전트가 재무 업무를 스스로 처리하고, AI 자율성과 사람 감독의 수준은 회사가 정할 수 있음.</p>
+      <ul class="points"><li>O2C·P2P·R2R·자금(treasury)·FP&amp;A 5개 영역을 다룸</li><li>Oracle Cloud 인증 인력 1만 7천 명 이상, 구축 사례 800건 이상</li><li>기존 Oracle 에이전트를 켜거나 회사 맞춤 에이전트를 만들 수 있음</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 대형 SI가 ERP와 프론티어 모델을 묶어 재무 프로세스 전체를 에이전트로 바꾸는 패키지를 내놓음. 결산·대사 같은 반복 업무가 &#39;사람이 감독하는 자동화&#39;로 넘어가는 중임.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 4/5">●●●●○</span></div>
+        <p class="me-point"><span>재무 실무 경험에 ERP 에이전트 설계 역량을 더하면 Oracle·SAP 컨설팅 직무에서 강점이 됨.</span></p>
+<ul><li>O2C·R2R 흐름도에 에이전트 개입 지점 그려 보기</li><li>Oracle AI Agent Studio 무료 교육 찾아 듣기</li></ul><div class="skills"><span class="skill">Oracle Fusion</span><span class="skill">Record-to-Report</span><span class="skill">Agentic AI</span><span class="skill">Human-in-the-loop</span></div>      </div>
+      <div class="links">
+        <a href="https://ffnews.com/news/cognizant-brings-openai-to-enterprise-finance-teams-with-the-launch-of-agentic-f-62c2283e" target="_blank" rel="noopener">원문 보기 ↗</a>
+      </div>
+    </article>
+    <article class="card is-pick" id="item-5">
+<span class="ribbon">🏆 PICK</span>      <div class="card-top">
+        <span class="num">5</span>
+        <span class="org">✅ Oath Verified 외 6개사</span>
+        <span>PR Newswire · 12/16</span>
+<span class="tag">#감사</span><span class="tag">#AI 거버넌스</span><span class="tag">#표준</span>      </div>
+      <h3><a href="https://www.prnewswire.com/news-releases/audit-technology-leader-oath-verified-and-six-other-companies-form-coalition-to-build-trust-in-ai-for-finance-302968217.html" target="_blank" rel="noopener">감사테크 7개사, &#39;AI 재무 결과 검증&#39; 연합 출범</a></h3>
+<p class="orig">Audit Technology Leader Oath Verified and Six Other Companies Form Coalition to Build Trust in AI for Finance</p>      <p class="summary">Oath Verified, MindBridge, Rillet 등 7개사가 Coalition for Machine Trust를 출범함. 회사와 규제기관이 AI가 만든 재무 결과를 믿고 쓰기 전에 필요한 증거(evidence) 기준 초안을 만들어 공개 의견을 받을 계획이고, 의장은 전 PCAOB 위원 Christina Ho가 맡음.</p>
+      <ul class="points"><li>BDO 설문: 재무 리더 55%가 세금충당금 계산에 AI 사용</li><li>그중 절반 미만만 AI 결과를 설명·뒷받침할 기록을 갖춤</li><li>잡아야 할 오류, 독립 검토 방법, 정확도 측정 기준을 정의할 계획</li></ul>
+<p class="why"><b>💡 왜 중요?</b> AI를 재무에 쓰는 데 가장 큰 걸림돌은 성능보다 감사 가능성(auditability)임. 업계 표준이 생기면 &#39;AI 결과 검증&#39;이 새로운 감사 서비스 영역이 됨.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 5/5">●●●●●</span></div>
+        <p class="me-point"><span>회계 실무 경험과 AI 평가(evaluation) 역량을 함께 갖춘 사람이 가장 필요한 자리임.</span></p>
+<ul><li>이연법인세 계산 오류 사례로 AI 평가셋 만들기</li><li>공개될 초안 기준에 의견 제출 준비하기</li></ul><div class="skills"><span class="skill">AI Evaluation</span><span class="skill">Audit Evidence</span><span class="skill">Tax Provision</span><span class="skill">MindBridge</span></div>      </div>
+      <div class="links">
+        <a href="https://www.prnewswire.com/news-releases/audit-technology-leader-oath-verified-and-six-other-companies-form-coalition-to-build-trust-in-ai-for-finance-302968217.html" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://itbrief.com.au/story/new-coalition-seeks-standards-for-ai-financial-work" target="_blank" rel="noopener">IT Brief 보도 ↗</a>      </div>
+    </article>
+    <article class="card" id="item-6">
+      <div class="card-top">
+        <span class="num">6</span>
+        <span class="org">📒 Lensing</span>
+        <span>ERP Today · 12/18</span>
+<span class="tag">#ERP</span><span class="tag">#결산</span><span class="tag">#은행대사</span>      </div>
+      <h3><a href="https://erp.today/lensing-adds-chat-and-seven-ai-agents-to-its-finance-erp/" target="_blank" rel="noopener">AI 네이티브 ERP Lensing, 결산·대사 에이전트 7종 출시</a></h3>
+<p class="orig">Lensing adds chat and seven AI agents to its finance ERP</p>      <p class="summary">AI 네이티브 재무 ERP Lensing이 채팅, 자연어로 만드는 대시보드, AI 에이전트 7종을 추가함(12월 9일 발표). 숫자는 AI가 직접 계산하지 않고 DB 쿼리로 가져오며, 답마다 원본 기록 링크가 붙음.</p>
+      <ul class="points"><li>AP 자동처리·은행대사·결산 체크리스트 등 에이전트 7종</li><li>AP 에이전트는 예외 건만 검토자에게 보내고 지급은 직접 실행 안 함</li><li>고객 Simera(50개국)가 Sage Intacct에서 3개월 만에 전환</li></ul>
+<p class="why"><b>💡 왜 중요?</b> &#39;AI는 쿼리만, 숫자는 DB에서&#39;라는 설계로 환각(hallucination) 위험을 줄인 게 핵심임. 재무 AI에서 신뢰를 확보하는 실용적인 설계 패턴임.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 5/5">●●●●●</span></div>
+        <p class="me-point"><span>은행대사·결산 체크리스트는 직접 해 본 업무라, 같은 구조의 데모를 만들면 포트폴리오로 바로 쓸 수 있음.</span></p>
+<ul><li>은행거래-원장 매칭 에이전트를 SQL+LLM으로 만들기</li><li>결산 체크리스트를 에이전트 작업 목록으로 바꿔 보기</li></ul><div class="skills"><span class="skill">Text-to-SQL</span><span class="skill">Bank Reconciliation</span><span class="skill">Month-end Close</span></div>      </div>
+      <div class="links">
+        <a href="https://erp.today/lensing-adds-chat-and-seven-ai-agents-to-its-finance-erp/" target="_blank" rel="noopener">원문 보기 ↗</a>
+      </div>
+    </article>
+  </div>
+  <div class="section au">
+    <div class="section-head"><h2>🇦🇺 PART 3 · 호주 소식</h2><span class="bar"></span></div>
+    <article class="card" id="item-7">
+      <div class="card-top">
+        <span class="num">7</span>
+        <span class="org">🏦 Commonwealth Bank of Australia</span>
+        <span>IT Brief Australia · 12/16</span>
+<span class="tag">#CBA</span><span class="tag">#AI 엔지니어링</span><span class="tag">#호주 은행</span>      </div>
+      <h3><a href="https://itbrief.com.au/story/cba-measured-approach-results-in-big-productivity-boost-from-ai-powered-engineering" target="_blank" rel="noopener">CBA, 엔지니어 80%가 매일 AI 사용… 코드 변경 최대 3배</a></h3>
+<p class="orig">CBA measured approach results in big productivity boost from AI-powered engineering</p>      <p class="summary">Commonwealth Bank of Australia(CBA) 엔지니어의 약 80%가 매일 AI 도구를 쓰고 있고, AI를 쓰는 팀은 코드 변경을 최대 3배 더 많이 만들어 냄. 2년간 자체 개발한 멀티 에이전트 시스템 &#39;Project Coral&#39;이 내부 저장소 수천 개에서 버그 탐지와 코드 품질 작업을 지원함.</p>
+      <ul class="points"><li>엔지니어 약 80%가 대규모 코드베이스 관리에 AI를 매일 사용</li><li>Project Coral: 여러 AI 에이전트를 조율하고 수천 개 저장소에서 작동</li><li>운영·핵심 시스템은 자율성을 제한하고 결과 책임은 엔지니어가 짐</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 호주 최대 은행이 AI를 &#39;제한된 자율성 + 사람 책임&#39; 원칙으로 확대하고 있음. APRA·ASIC가 AI 거버넌스를 압박하는 가운데 호주 금융권이 따라갈 운영 모델을 보여 줌.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 4/5">●●●●○</span></div>
+        <p class="me-point"><span>CBA가 강조하는 &#39;사람 감독 + 측정 가능한 생산성&#39;은 호주 은행 면접에서 그대로 쓸 수 있는 프레임임.</span></p>
+<ul><li>Project Coral 사례로 면접 답변 1개 정리하기</li><li>CBA 채용 페이지에서 AI·데이터 직무 요건 확인하기</li></ul><div class="skills"><span class="skill">Multi-agent Systems</span><span class="skill">AI Governance</span><span class="skill">SDLC</span></div>      </div>
+      <div class="links">
+        <a href="https://itbrief.com.au/story/cba-measured-approach-results-in-big-productivity-boost-from-ai-powered-engineering" target="_blank" rel="noopener">원문 보기 ↗</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="closing">
+<section><h2>💬 오늘의 코멘트</h2><p>모델 쪽에서는 Gemini Helium처럼 싸고 빠른 주력 모델이 에이전트를 대량으로 돌리기 쉽게 만들고, GPT-Ada·GPT-6.2 Cyber처럼 가장 강한 역량은 파트너에게만 열리는 구조가 굳어지고 있음. 재무 현장에서는 Cognizant·Lensing 사례처럼 결산·대사·O2C에 에이전트가 들어오지만, 공통 원칙은 &#39;AI는 쿼리와 제안, 숫자와 최종 책임은 사람과 시스템&#39;임. BDO 설문에서 재무 리더 55%가 세무에 AI를 쓰면서도 절반 미만만 근거 기록을 갖췄다는 점이 핵심 공백을 보여 줌. 회계 실무 경험이 있는 AI 전공자에게는 &#39;AI 결과를 검증·설명할 수 있는 시스템&#39;을 만드는 능력이 가장 차별화되는 무기가 될 것임.</p></section><section><h2>✅ 오늘 해 볼 것</h2>
+      <ul class="todo"><li>Gemini Helium으로 은행대사 매칭 데모 만들기</li><li>이연법인세 오류 10건으로 AI 평가셋 만들기</li><li>CBA Project Coral로 면접 답변 정리하기</li></ul></section><section><h2>📖 오늘의 용어</h2>
+      <p><span class="term">R2R (Record-to-Report)</span> — 거래 기록부터 결산·재무제표 보고까지 이어지는 회계 프로세스임. 분개, 계정 대사, 마감, 연결, 보고 단계를 포함하고, Cognizant·Lensing 같은 회사가 AI 에이전트로 가장 먼저 자동화하려는 영역임.</p></section><div class="hashtags">#OpenAI #GeminiHelium #재무AI #감사AI #CommonwealthBank #핀테크 </div>  </div>
+
+  <footer>
+    FinAI 모닝 브리핑 · 2026-12-22 · 검색 44분 · 탐색 1회 · 검색어 6개 · 출처 8곳 → 후보 5건 → 엄선 7건<br>
+    Claude 구독으로 자동 검색·요약 · 수치와 세부 내용은 원문 링크에서 꼭 확인하세요.
+  </footer>
+</div>
+</body>
+</html>
