@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinAI 모닝 브리핑 · 2026-12-24</title>
+<meta name="description" content="AI가 AI를 만드는 시대, 재무 AI의 숙제는 &#39;통합&#39;">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FinAI 모닝 브리핑 · 2026년 12월 24일 (목)">
+<meta property="og:description" content="AI가 AI를 만드는 시대, 재무 AI의 숙제는 &#39;통합&#39;">
+<meta property="og:image" content="https://jyp9310-create.github.io/finai-brief/2026-12-24/card.png">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://jyp9310-create.github.io/finai-brief/2026-12-24/"><style>
+:root {
+  --bg: #f5f6fa; --surface: #ffffff; --surface-2: #f0f2f8; --text: #171b26; --muted: #5f6678;
+  --border: #e2e5ee; --ai: #4f46e5; --ai-soft: #eef0ff; --fin: #0a8a66; --fin-soft: #e6f6f0; --au: #c2410c; --au-soft: #fff1e8;
+  --me: #9a5b00; --me-bg: #fff8e8; --me-border: #f2b23a; --mark: #ffe28a; --pick: #d97706;
+  --shadow: 0 1px 2px rgba(16,24,40,.05), 0 6px 20px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1016; --surface: #151a23; --surface-2: #1c2330; --text: #e9ecf3; --muted: #9ba3b4;
+    --border: #283041; --ai: #9496ff; --ai-soft: #222546; --fin: #3fd3a8; --fin-soft: #10302a;
+    --au: #fb923c; --au-soft: #3a2214;
+    --me: #fcc54a; --me-bg: #29220f; --me-border: #a77a1e; --mark: #6a5312; --pick: #fbbf24;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1016; --surface: #151a23; --surface-2: #1c2330; --text: #e9ecf3; --muted: #9ba3b4;
+  --border: #283041; --ai: #9496ff; --ai-soft: #222546; --fin: #3fd3a8; --fin-soft: #10302a;
+  --au: #fb923c; --au-soft: #3a2214;
+  --me: #fcc54a; --me-bg: #29220f; --me-border: #a77a1e; --mark: #6a5312; --pick: #fbbf24; --shadow: none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Noto Sans KR", "Segoe UI", sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+a { color: inherit; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 28px 16px 56px; }
+
+/* header */
+.masthead { padding: 4px 2px 18px; }
+.brand { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
+.date { font-size: 14px; color: var(--muted); margin-top: 2px; }
+h1 { font-size: 27px; line-height: 1.35; margin: 14px 0 10px; letter-spacing: -.01em; }
+.overview { color: var(--muted); margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+.actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.btn { font-size: 14px; font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 10px; background: var(--text); color: var(--bg); }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+/* pick + toc */
+.pick { display: block; text-decoration: none; margin: 20px 0 12px; padding: 14px 16px; border-radius: 14px;
+  background: var(--me-bg); border: 1px solid var(--me-border); }
+.pick .label { font-size: 12.5px; font-weight: 800; color: var(--me); letter-spacing: .03em; }
+.pick .t { font-weight: 700; font-size: 17px; margin-top: 2px; }
+.pick .r { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.toc { list-style: none; margin: 0 0 8px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.toc li { display: flex; gap: 10px; padding: 5px 0; font-size: 14.5px; }
+.toc li + li { border-top: 1px dashed var(--border); }
+.toc a { text-decoration: none; }
+.toc .n { flex: none; width: 22px; height: 22px; border-radius: 6px; font-size: 12px; font-weight: 800; display: grid; place-items: center; color: #fff; }
+.toc .n.ai { background: var(--ai); } .toc .n.finance { background: var(--fin); } .toc .n.au { background: var(--au); }
+
+/* sections */
+.section-head { display: flex; align-items: baseline; gap: 10px; margin: 34px 2px 12px; }
+.section-head h2 { font-size: 19px; margin: 0; }
+.section-head .bar { flex: 1; height: 2px; background: var(--accent); opacity: .35; border-radius: 2px; }
+.section.ai { --accent: var(--ai); --accent-soft: var(--ai-soft); }
+.section.finance { --accent: var(--fin); --accent-soft: var(--fin-soft); }
+.section.au { --accent: var(--au); --accent-soft: var(--au-soft); }
+
+/* cards */
+.card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 18px 18px 14px; margin-bottom: 14px; box-shadow: var(--shadow); break-inside: avoid; }
+.card.is-pick { border-color: var(--me-border); }
+.ribbon { position: absolute; top: -10px; right: 14px; font-size: 12px; font-weight: 800; padding: 3px 10px;
+  border-radius: 999px; background: var(--pick); color: #fff; }
+.card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-size: 13px; color: var(--muted); }
+.num { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-weight: 800;
+  font-size: 14px; color: #fff; background: var(--accent); }
+.org { font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; }
+.tag { color: var(--muted); }
+.card h3 { font-size: 19px; line-height: 1.4; margin: 10px 0 2px; }
+.card h3 a { text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.orig { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.summary { margin: 0 0 10px; }
+.points { list-style: none; padding: 0; margin: 0 0 12px; }
+.points li { position: relative; padding-left: 18px; margin: 4px 0; font-size: 15px; }
+.points li::before { content: ""; position: absolute; left: 3px; top: .72em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+.why { font-size: 14.5px; background: var(--surface-2); border-radius: 10px; padding: 9px 12px; margin: 0 0 12px; }
+.why b { color: var(--accent); }
+.me { border: 1.5px solid var(--me-border); background: var(--me-bg); border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; }
+.me-head { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 800; color: var(--me); }
+.dots { letter-spacing: 2px; font-size: 12px; }
+.me-point { font-weight: 700; font-size: 16px; margin: 6px 0 6px; }
+.me-point span { background: linear-gradient(transparent 58%, var(--mark) 58%); }
+.me ul { margin: 0; padding: 0; list-style: none; }
+.me li { font-size: 14.5px; padding-left: 20px; position: relative; margin: 3px 0; }
+.me li::before { content: "↳"; position: absolute; left: 2px; color: var(--me); font-weight: 700; }
+.skills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.skill { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--me-border); }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+.links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+
+/* closing */
+.closing { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-top: 30px; break-inside: avoid; }
+.closing h2 { font-size: 17px; margin: 0 0 6px; }
+.closing section + section { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border); }
+.closing p { margin: 0; }
+.todo { list-style: none; padding: 0; margin: 0; }
+.todo li { padding-left: 26px; position: relative; margin: 6px 0; }
+.todo li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--fin); }
+.term { font-weight: 800; color: var(--ai); }
+.watch { list-style: none; padding: 0; margin: 0; }
+.watch li { display: flex; gap: 10px; margin: 4px 0; }
+.watch .d { flex: none; font-weight: 700; color: var(--me); min-width: 74px; }
+.hashtags { color: var(--muted); font-size: 13px; margin-top: 18px; }
+footer { color: var(--muted); font-size: 12.5px; margin-top: 26px; text-align: center; line-height: 1.7; }
+
+@media (max-width: 520px) {
+  h1 { font-size: 23px; }
+  .card { padding: 16px 14px 12px; }
+  .card h3 { font-size: 17.5px; }
+}
+@page { size: A4; margin: 12mm 11mm; }
+@media print {
+  :root { --bg: #fff; --surface: #fff; --surface-2: #f3f4f8; --text: #171b26; --muted: #5f6678; --border: #dfe2ea;
+    --ai: #4f46e5; --ai-soft: #eef0ff; --fin: #0a8a66; --fin-soft: #e6f6f0; --au: #c2410c; --au-soft: #fff1e8; --me: #9a5b00; --me-bg: #fff8e8;
+    --me-border: #f2b23a; --mark: #ffe28a; --pick: #d97706; --shadow: none; }
+  body { font-size: 12.5px; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wrap { max-width: none; padding: 0; }
+  .actions { display: none; }
+  h1 { font-size: 21px; margin: 8px 0 6px; }
+  .pick { margin: 12px 0 8px; padding: 10px 14px; }
+  .toc li { padding: 3px 0; font-size: 13px; }
+  .section-head { margin: 18px 2px 8px; break-after: avoid; }
+  /* let cards flow across pages (no half-empty pages) but keep each block whole */
+  .card { break-inside: auto; padding: 14px 16px 10px; margin-bottom: 10px; }
+  .card-top, .card h3, .orig { break-after: avoid; }
+  .card h3 { font-size: 15.5px; margin-top: 6px; }
+  .summary, .points, .why, .me, .links, .closing section { break-inside: avoid; }
+  .points li, .why, .me li { font-size: 12px; }
+  .me { padding: 10px 12px; }
+  .me-point { font-size: 13px; }
+  .closing { break-inside: auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">☀️ FINAI 모닝 브리핑</div>
+    <div class="date">2026년 12월 24일 (목)</div>
+    <h1>AI가 AI를 만드는 시대, 재무 AI의 숙제는 &#39;통합&#39;</h1>
+    <p class="overview">Anthropic 사내 데이터에 따르면 AI 연구 업무의 약 절반을 이제 AI가 주도함. 올트먼의 연방기관 제안으로 &#39;AI 속도 조절&#39; 논의도 정책 단계로 넘어가는 중임. 재무 쪽에서는 CFO 69%가 AI를 쓰지만 광범위하게 도입한 곳은 2%뿐임. 대출·AML(자금세탁방지) 현장은 사람 감독 아래 서류 검토와 스크리닝 업무부터 에이전트를 붙이고 있음.</p>
+    <div class="chips">
+      <span class="chip">🔎 검색 1시간 17분 · 탐색 17회 · 검색어 82개 · 출처 86곳 → 후보 44건</span>
+      <span class="chip">✨ 엄선 7건</span>
+    </div>
+    <div class="actions">
+<a class="btn" href="brief.pdf" download>📄 PDF 다운로드</a><a class="btn ghost" href="../">🗂 지난 브리핑</a>    </div>
+  </header>
+
+  <a class="pick" href="#item-4">
+    <div class="label">🏆 오늘의 PICK · 나에게 가장 중요한 1건</div>
+    <div class="t">4. CFO AI 사용 69%…광범위 도입은 2%뿐</div>
+<div class="r">CFO들이 &#39;규칙 엔진 위에 AI를 얹는 내장형 구조&#39;를 원한다는 결과가 재무 경력과 AI 전공을 결합할 지점을 정확히 짚어 줌.</div>  </a>
+
+  <ol class="toc">
+    <li><span class="n ai">1</span><a href="#item-1">🔬 Anthropic, AI 연구 업무 51%를 AI가 주도</a></li>
+    <li><span class="n ai">2</span><a href="#item-2">🏛️ 올트먼, AI 안전 전담 연방기관 신설 제안</a></li>
+    <li><span class="n ai">3</span><a href="#item-3">💾 인텔, 中 빅테크와 최대 220억달러 AI칩 약정</a></li>
+    <li><span class="n finance">4</span><a href="#item-4">📊 CFO AI 사용 69%…광범위 도입은 2%뿐</a></li>
+    <li><span class="n finance">5</span><a href="#item-5">🏦 美 자산 170억달러 은행, 기업대출에 AI 에이전트</a></li>
+    <li><span class="n finance">6</span><a href="#item-6">🕵️ AML 스크리닝 에이전트, 검토 73%·도입 33%</a></li>
+    <li><span class="n au">7</span><a href="#item-7">🇦🇺 호주 AI 일자리 모델: 2036년 근로시간 37%↓</a></li>
+  </ol>
+
+  <div class="section ai">
+    <div class="section-head"><h2>🤖 PART 1 · AI 기술·업계</h2><span class="bar"></span></div>
+    <article class="card" id="item-1">
+      <div class="card-top">
+        <span class="num">1</span>
+        <span class="org">🔬 Anthropic</span>
+        <span>Anthropic Research · 12/21</span>
+<span class="tag">#Anthropic</span><span class="tag">#AI 에이전트</span><span class="tag">#R&amp;D 자동화</span>      </div>
+      <h3><a href="https://www.anthropic.com/research/ai-changing-ai-research" target="_blank" rel="noopener">Anthropic, AI 연구 업무 51%를 AI가 주도</a></h3>
+<p class="orig">How AI is changing AI research</p>      <p class="summary">Anthropic이 AI 에이전트가 자사 AI 연구 방식을 어떻게 바꾸는지 사내 데이터로 공개함. 11월 말 기준 AI R&amp;D 업무의 약 51%가 &#39;사람은 관리하고 AI가 끝까지 수행하는&#39; 자동화 레벨 4(AL4) 이상이며, 2월에는 1% 미만이었음.</p>
+      <ul class="points"><li>AL4 이상 비중: 2월 1% 미만 → 8월 26% → 11월 말 약 51%</li><li>11월 30일 병합된 코드 변경의 96.4%를 에이전트가 작성</li><li>연구자 1인당 에이전트 지출 중앙값 약 100배 증가(1~11월)</li></ul>
+<p class="why"><b>💡 왜 중요?</b> AI 연구를 AI가 가속하는 흐름이 실측 데이터로 처음 구체화됨. 같은 기간 리스크 완화 업무 인력 시간이 191% 늘어 안전·통제 부담도 함께 커지고 있음.</p>      <div class="links">
+        <a href="https://www.anthropic.com/research/ai-changing-ai-research" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/" target="_blank" rel="noopener">TechCrunch: METR, Anthropic 내부 에이전트 통제 평가 ↗</a>      </div>
+    </article>
+    <article class="card" id="item-2">
+      <div class="card-top">
+        <span class="num">2</span>
+        <span class="org">🏛️ OpenAI</span>
+        <span>X (Sam Altman) · 12/23</span>
+<span class="tag">#OpenAI</span><span class="tag">#AI 규제</span><span class="tag">#안전 사례</span>      </div>
+      <h3><a href="https://x.com/sama/status/2135841878721589325" target="_blank" rel="noopener">올트먼, AI 안전 전담 연방기관 신설 제안</a></h3>
+<p class="orig">Sam Altman on X: call for a new federal agency for AI safety</p>      <p class="summary">OpenAI CEO 샘 올트먼이 X 게시물에서 AI 위험으로부터 대중을 보호할 미국 연방기관을 만들자고 제안함. 최상위 연구소와 &#39;재앙적 피해를 낼 수 있는&#39; 시스템만 대상으로, 공통 능력 한도(common capability limits)와 안전 사례(safety case) 요건을 두자는 구상임.</p>
+      <ul class="points"><li>감독 대상: 가장 능력이 높은 AI 랩·재앙적 위험 시스템만</li><li>능력 한도를 넘기 전 안전 사례(safety case) 요건 충족 요구</li><li>장기적으로 인간 대비 AI 지능에 상한을 두자고 언급</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 선두 AI 기업 CEO가 직접 연방 규제기관을 요구한 것임. 아모데이의 &#39;Pacing the Frontier&#39; 에세이와 함께 &#39;속도 조절&#39; 논의가 정책 단계로 넘어가는 신호임.</p>      <div class="links">
+        <a href="https://x.com/sama/status/2135841878721589325" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/" target="_blank" rel="noopener">TechCrunch 보도 ↗</a><a href="https://darioamodei.com/post/we-must-pace-the-frontier" target="_blank" rel="noopener">Dario Amodei: Pacing the Frontier ↗</a>      </div>
+    </article>
+    <article class="card" id="item-3">
+      <div class="card-top">
+        <span class="num">3</span>
+        <span class="org">💾 Intel</span>
+        <span>BNN Bloomberg (Reuters) · 12/22</span>
+<span class="tag">#반도체</span><span class="tag">#인텔</span><span class="tag">#수출통제</span>      </div>
+      <h3><a href="https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/22/intel-wins-major-china-ai-chip-commitments-as-nvidia-falters-reuters-exclusive/" target="_blank" rel="noopener">인텔, 中 빅테크와 최대 220억달러 AI칩 약정</a></h3>
+<p class="orig">Intel wins major China AI chip commitments as Nvidia falters - Reuters exclusive</p>      <p class="summary">로이터 단독 보도에 따르면 바이트댄스·알리바바·텐센트 등이 인텔 AI 칩 &#39;Crescent Island&#39;를 200만 개 넘게 사기로 약정함. 엔비디아가 RTX Pro 5500 등 수출 규정에 맞춘 칩의 중국 출하를 멈춘 틈을 인텔이 파고드는 구도임.</p>
+      <ul class="points"><li>200만 개 이상, 약정 규모 160억~220억 달러로 추산</li><li>개당 8,000~11,000달러로 엔비디아(약 11,400달러)보다 저렴</li><li>2027년 2분기 양산, 연 50만 개 이상 공급·100만 개 목표</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 수출통제로 중국 AI 칩 시장(연 약 500억 달러, 젠슨 황 추정)의 판도가 흔들리며 인텔에 반등 기회가 생김. 다만 소식통에 따라 확정 주문이 없다는 증언도 있음.</p>      <div class="links">
+        <a href="https://www.bnnbloomberg.ca/business/artificial-intelligence/2026/12/22/intel-wins-major-china-ai-chip-commitments-as-nvidia-falters-reuters-exclusive/" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/intel-reportedly-lands-up-to-usd22-billion-in-crescent-island-ai-gpu-commitments-from-chinese-cloud-giants-alibaba-bytedance-and-tencent-said-to-want-over-two-million-accelerators" target="_blank" rel="noopener">Tom&#39;s Hardware: 확정 주문 아님 지적 ↗</a><a href="https://www.irishtimes.com/technology/big-tech/2026/12/22/intel-wins-major-china-ai-chip-commitments-as-nvidia-falters/" target="_blank" rel="noopener">Irish Times (Reuters) ↗</a>      </div>
+    </article>
+  </div>
+  <div class="section finance">
+    <div class="section-head"><h2>💰 PART 2 · AI × 재무·금융</h2><span class="bar"></span></div>
+    <article class="card is-pick" id="item-4">
+<span class="ribbon">🏆 PICK</span>      <div class="card-top">
+        <span class="num">4</span>
+        <span class="org">📊 L.E.K. Consulting</span>
+        <span>L.E.K. Consulting · 12/18</span>
+<span class="tag">#CFO</span><span class="tag">#재무 AI</span><span class="tag">#설문</span>      </div>
+      <h3><a href="https://www.lek.com/insights/financial-services/lek-consultings-2026-office-cfo-survey-ai-ocfo-moves-why-how" target="_blank" rel="noopener">CFO AI 사용 69%…광범위 도입은 2%뿐</a></h3>
+<p class="orig">L.E.K. Consulting&#39;s 2026 Office of the CFO Survey: AI in the OCFO Moves From &#39;Why&#39; to &#39;How&#39;</p>      <p class="summary">L.E.K.의 2026 CFO 조직(Office of the CFO) 설문에서 AI를 어떤 형태로든 쓰는 CFO가 46%에서 69%로 늘었지만, 광범위하게 도입한 곳은 2%에 그침. 가장 큰 장벽이 ROI 불확실성에서 &#39;기존 시스템과의 통합 부족&#39;으로 바뀌어, 논의의 초점이 &#39;왜&#39;에서 &#39;어떻게&#39;로 옮겨 감.</p>
+      <ul class="points"><li>AI 사용 CFO 46%→69%, 광범위 도입 2%·실험 단계 44%</li><li>재무 SW 내장 AI 사용 25%→50%, 64%가 3년 내 투자 계획</li><li>74%가 3~5년 내 재무·세무·자금 인력 감소 예상, 실제 감소 22%</li></ul>
+<p class="why"><b>💡 왜 중요?</b> CFO들은 계산은 규칙 기반(deterministic) 엔진에 맡기고 AI는 조율·대화 창구(interface) 역할을 하는 구조를 선호함. 재무 AI의 승부처가 모델 성능보다 기존 ERP·데이터·내부통제와의 통합이라는 뜻임.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 5/5">●●●●●</span></div>
+        <p class="me-point"><span>재무 AI 커리어의 핵심 경쟁력은 모델을 만드는 능력보다, 회계 규칙 엔진과 ERP·통제 위에 AI를 얹는 통합 설계 능력임.</span></p>
+<ul><li>규칙 엔진+LLM 설명층으로 결산 데모 만들기</li><li>Xero·SAP·NetSuite 내장 AI 기능 비교표 만들기</li><li>데이터 수집·초안 작성 같은 가장자리 업무부터 자동화</li></ul><div class="skills"><span class="skill">ERP integration</span><span class="skill">Rules engine</span><span class="skill">LLM orchestration</span><span class="skill">Finance transformation</span></div>      </div>
+      <div class="links">
+        <a href="https://www.lek.com/insights/financial-services/lek-consultings-2026-office-cfo-survey-ai-ocfo-moves-why-how" target="_blank" rel="noopener">원문 보기 ↗</a>
+      </div>
+    </article>
+    <article class="card" id="item-5">
+      <div class="card-top">
+        <span class="num">5</span>
+        <span class="org">🏦 Taktile / Community Bank, N.A.</span>
+        <span>Business Wire · 12/21</span>
+<span class="tag">#기업대출</span><span class="tag">#AI 에이전트</span><span class="tag">#은행</span>      </div>
+      <h3><a href="https://www.businesswire.com/news/home/20261221098464/en/Taktile-Enhances-Business-Lending-Experience-Through-Partnership-With-Community-Bank-N.A.-a-Top-US-Bank" target="_blank" rel="noopener">美 자산 170억달러 은행, 기업대출에 AI 에이전트</a></h3>
+<p class="orig">Taktile Enhances Business Lending Experience Through Partnership With Community Bank N.A. a Top US Bank</p>      <p class="summary">미국 상위 100대 은행인 Community Bank, N.A.(CBNA)가 Taktile의 &#39;에이전틱 의사결정 플랫폼(Agentic Decision Platform)&#39;을 기업대출 부문에 들여옴. AI 에이전트가 누락 서류와 정책 예외를 찾아 표시하고, 신용평가와 최종 승인은 계속 사람 심사역이 맡음.</p>
+      <ul class="points"><li>CBNA: Community Financial System 자회사, 자산 170억달러 이상</li><li>에이전트 역할: 누락 서류 식별, 정책 예외 표시, 자료 수집</li><li>신용평가·최종 대출 결정은 사람이 유지, 성과 수치는 미공개</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 대출 심사의 &#39;판단&#39;은 사람에게 두고 &#39;서류 행정&#39;부터 에이전트로 자동화하는 사람 개입(human-in-the-loop) 모델이 중견 은행으로 퍼지고 있음. 우리은행 기업대출 에이전트와 같은 방향임.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 4/5">●●●●○</span></div>
+        <p class="me-point"><span>대출 서류 체크리스트 자동화는 재무 실무 경험을 그대로 살릴 수 있는 포트폴리오 주제임.</span></p>
+<ul><li>대출 신청서 누락서류 탐지 에이전트 데모 만들기</li><li>정책 예외 규칙을 YAML로 정의해 LLM과 결합하기</li><li>호주 4대 은행 SME 대출 절차 공개자료 정리하기</li></ul><div class="skills"><span class="skill">Agentic workflow</span><span class="skill">Document AI</span><span class="skill">Credit risk</span><span class="skill">Human-in-the-loop</span></div>      </div>
+      <div class="links">
+        <a href="https://www.businesswire.com/news/home/20261221098464/en/Taktile-Enhances-Business-Lending-Experience-Through-Partnership-With-Community-Bank-N.A.-a-Top-US-Bank" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://ffnews.com/news/taktile-enhances-business-lending-experience-through-partnership-with-community--9392e740" target="_blank" rel="noopener">FF News 보도 ↗</a><a href="https://americanbanker.com/news/goldman-leads-110m-bet-on-taktiles-ai-software" target="_blank" rel="noopener">American Banker: 골드만삭스 주도 Taktile 1.1억달러 투자 ↗</a>      </div>
+    </article>
+    <article class="card" id="item-6">
+      <div class="card-top">
+        <span class="num">6</span>
+        <span class="org">🕵️ ComplyAdvantage</span>
+        <span>ComplyAdvantage · 12/11</span>
+<span class="tag">#AML</span><span class="tag">#컴플라이언스</span><span class="tag">#에이전틱 AI</span>      </div>
+      <h3><a href="https://complyadvantage.com/insights/navigating-the-agentic-era-what-uk-financial-firms-need-to-get-right/" target="_blank" rel="noopener">AML 스크리닝 에이전트, 검토 73%·도입 33%</a></h3>
+<p class="orig">Navigating the agentic era: what UK financial firms need to get right</p>      <p class="summary">ComplyAdvantage의 &#39;State of Financial Crime 2026&#39; 조사에서 금융사 73%가 고객 스크리닝에 에이전틱 AI를 검토 중이지만 실제로 쓰는 곳은 33%에 그침. 런던 패널(12/9)에서 Starling·Allica 등 영국 금융사들은 에이전트를 &#39;통제 변경(control change)&#39;으로 관리하고 사람 분석가 수준과 비교해 검증하라고 권고함(FinTech Global 12/22 보도).</p>
+      <ul class="points"><li>고객 스크리닝 에이전틱 AI: 검토 73% vs 실제 사용 33%</li><li>거래 모니터링(TM)에 에이전트 쓰는 곳 32%</li><li>추천 시작점: 제재 판단보다 부정적 언론(adverse media) 검토</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 금융범죄 컴플라이언스는 대량·반복 업무라 에이전트 효과가 큰 분야임. 다만 감독당국에 보여 줄 검증·변경관리 증거를 갖추는 것이 도입의 관건임.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 4/5">●●●●○</span></div>
+        <p class="me-point"><span>&#39;AI 에이전트 도입 = 통제 변경&#39;이라는 관점은 내부통제·감사 경험을 AI 거버넌스 역량으로 바꿔 주는 연결고리임.</span></p>
+<ul><li>공개 제재 리스트로 이름 매칭 스크리닝 데모 만들기</li><li>사람 vs 에이전트 병행 운영(parallel run) 평가표 짜기</li><li>AUSTRAC AML/CTF 가이드 핵심 요건 정리하기</li></ul><div class="skills"><span class="skill">AML/KYC</span><span class="skill">Adverse media screening</span><span class="skill">Model validation</span><span class="skill">Change management</span></div>      </div>
+      <div class="links">
+        <a href="https://complyadvantage.com/insights/navigating-the-agentic-era-what-uk-financial-firms-need-to-get-right/" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://fintech.global/2026/12/22/agentic-ai-gap-leaves-uk-banks-racing-to-catch-up" target="_blank" rel="noopener">FinTech Global: Agentic AI gap leaves UK banks racing to catch up ↗</a>      </div>
+    </article>
+  </div>
+  <div class="section au">
+    <div class="section-head"><h2>🇦🇺 PART 3 · 호주 소식</h2><span class="bar"></span></div>
+    <article class="card" id="item-7">
+      <div class="card-top">
+        <span class="num">7</span>
+        <span class="org">🇦🇺 Adrian Giles (Australian Jobs and AI)</span>
+        <span>IT Brief Australia · 12/21</span>
+<span class="tag">#호주 고용</span><span class="tag">#회계사</span><span class="tag">#AI 영향</span>      </div>
+      <h3><a href="https://itbrief.com.au/story/australian-jobs-ai-model-forecasts-37pc-fewer-hours" target="_blank" rel="noopener">호주 AI 일자리 모델: 2036년 근로시간 37%↓</a></h3>
+<p class="orig">Australian jobs AI model forecasts 37pc fewer hours</p>      <p class="summary">멜버른에서 Hitwise를 공동 창업한 Adrian Giles가 358개 직업·1,400만 명 이상의 근로자·3,045개 업무를 분석하는 &#39;Australian Jobs and AI&#39; 모델을 공개함. 2036년에는 같은 일을 37% 적은 시간으로 처리할 수 있고, 회계사는 2030년까지 주 43시간 중 5.6시간을 아낄 수 있다고 추정함.</p>
+      <ul class="points"><li>358개 직업·3,045개 업무를 1만 회 시뮬레이션으로 분석</li><li>2036년 생산성 58%↑, AI·로봇이 맡을 노동가치 연 A$4,680억</li><li>회계사 주 5.6시간 절감(2030), 일반 사무원 일자리 29.7%↓</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 호주 노동시장에서 AI의 영향을 직업이 아니라 업무(task) 단위로 계량화함. 처리형 사무 업무는 줄고 판단·관계형 업무는 보강되는 양극화가 숫자로 드러남.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 5/5">●●●●●</span></div>
+        <p class="me-point"><span>회계사 업무 중 줄어드는 5.6시간을 자동화하는 쪽에 서면, 대체되는 사람이 아니라 대체를 설계하는 사람이 될 수 있음.</span></p>
+<ul><li>예전 직무를 업무 20개로 쪼개 자동화율 매기기</li><li>Seek에서 &#39;finance automation&#39; 직무 요건 조사하기</li><li>사무원(clerk) 업무 자동화 사례로 포트폴리오 만들기</li></ul><div class="skills"><span class="skill">Task-based analysis</span><span class="skill">Workforce analytics</span><span class="skill">Finance automation</span><span class="skill">Monte Carlo simulation</span></div>      </div>
+      <div class="links">
+        <a href="https://itbrief.com.au/story/australian-jobs-ai-model-forecasts-37pc-fewer-hours" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://techday.com.au/story/australian-jobs-ai-model-forecasts-37pc-fewer-hours" target="_blank" rel="noopener">TechDay Australia 보도 ↗</a>      </div>
+    </article>
+  </div>
+
+  <div class="closing">
+<section><h2>💬 오늘의 코멘트</h2><p>Anthropic에서는 AI 연구의 절반을 이미 AI가 주도하지만, 재무 부서에서는 CFO 69%가 AI를 쓰면서도 광범위하게 도입한 곳은 2%뿐임. 둘 사이의 간극은 모델 성능이 아니라 ERP·내부통제·감독 요건과의 &#39;통합&#39;과 &#39;검증&#39;에서 생김. 대출(Taktile)과 AML(ComplyAdvantage) 사례 모두 판단은 사람에게 두고 서류 검토·스크리닝 같은 처리 업무부터 에이전트를 붙이며, 호주 모델도 회계사 업무 중 주 5.6시간이 이렇게 바뀔 것으로 봄. 회계 규칙과 통제를 아는 사람이 AI 통합 설계와 검증까지 할 수 있으면, 지금 시장에서 가장 희소한 역할을 맡을 수 있음.</p></section><section><h2>✅ 오늘 해 볼 것</h2>
+      <ul class="todo"><li>L.E.K. 리포트 읽고 도입 장벽 3개 정리하기</li><li>누락서류 탐지 에이전트 데모 설계 시작하기</li><li>예전 직무를 업무 20개로 쪼개 자동화율 매기기</li></ul></section><section><h2>📖 오늘의 용어</h2>
+      <p><span class="term">임베디드 AI (Embedded AI)</span> — 기존 업무 소프트웨어 안에 내장된 AI 기능임. ERP·회계 SW 안에서 별도 도구 없이 바로 쓰는 방식으로, L.E.K. 조사에서 CFO 50%가 이미 사용 중이라고 답함.</p></section><div class="hashtags">#AI에이전트 #재무AI #CFO #AML #호주일자리 #Anthropic </div>  </div>
+
+  <footer>
+    FinAI 모닝 브리핑 · 2026-12-24 · 검색 1시간 17분 · 탐색 17회 · 검색어 82개 · 출처 86곳 → 후보 44건 → 엄선 7건<br>
+    Claude 구독으로 자동 검색·요약 · 수치와 세부 내용은 원문 링크에서 꼭 확인하세요.
+  </footer>
+</div>
+</body>
+</html>
