@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinAI 모닝 브리핑 · 2026-12-25</title>
+<meta name="description" content="SAP는 AI 재무계획에 베팅, 이제 쟁점은 에이전트 통제·책임">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FinAI 모닝 브리핑 · 2026년 12월 25일 (금)">
+<meta property="og:description" content="SAP는 AI 재무계획에 베팅, 이제 쟁점은 에이전트 통제·책임">
+<meta property="og:image" content="https://jyp9310-create.github.io/finai-brief/2026-12-25/card.png">
+<meta name="twitter:card" content="summary_large_image"><meta property="og:url" content="https://jyp9310-create.github.io/finai-brief/2026-12-25/"><style>
+:root {
+  --bg: #f5f6fa; --surface: #ffffff; --surface-2: #f0f2f8; --text: #171b26; --muted: #5f6678;
+  --border: #e2e5ee; --ai: #4f46e5; --ai-soft: #eef0ff; --fin: #0a8a66; --fin-soft: #e6f6f0; --au: #c2410c; --au-soft: #fff1e8;
+  --me: #9a5b00; --me-bg: #fff8e8; --me-border: #f2b23a; --mark: #ffe28a; --pick: #d97706;
+  --shadow: 0 1px 2px rgba(16,24,40,.05), 0 6px 20px rgba(16,24,40,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1016; --surface: #151a23; --surface-2: #1c2330; --text: #e9ecf3; --muted: #9ba3b4;
+    --border: #283041; --ai: #9496ff; --ai-soft: #222546; --fin: #3fd3a8; --fin-soft: #10302a;
+    --au: #fb923c; --au-soft: #3a2214;
+    --me: #fcc54a; --me-bg: #29220f; --me-border: #a77a1e; --mark: #6a5312; --pick: #fbbf24;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1016; --surface: #151a23; --surface-2: #1c2330; --text: #e9ecf3; --muted: #9ba3b4;
+  --border: #283041; --ai: #9496ff; --ai-soft: #222546; --fin: #3fd3a8; --fin-soft: #10302a;
+  --au: #fb923c; --au-soft: #3a2214;
+  --me: #fcc54a; --me-bg: #29220f; --me-border: #a77a1e; --mark: #6a5312; --pick: #fbbf24; --shadow: none;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Noto Sans KR", "Segoe UI", sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+a { color: inherit; }
+.wrap { max-width: 780px; margin: 0 auto; padding: 28px 16px 56px; }
+
+/* header */
+.masthead { padding: 4px 2px 18px; }
+.brand { font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
+.date { font-size: 14px; color: var(--muted); margin-top: 2px; }
+h1 { font-size: 27px; line-height: 1.35; margin: 14px 0 10px; letter-spacing: -.01em; }
+.overview { color: var(--muted); margin: 0 0 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 12.5px; padding: 3px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); }
+.actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.btn { font-size: 14px; font-weight: 600; text-decoration: none; padding: 8px 14px; border-radius: 10px; background: var(--text); color: var(--bg); }
+.btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+/* pick + toc */
+.pick { display: block; text-decoration: none; margin: 20px 0 12px; padding: 14px 16px; border-radius: 14px;
+  background: var(--me-bg); border: 1px solid var(--me-border); }
+.pick .label { font-size: 12.5px; font-weight: 800; color: var(--me); letter-spacing: .03em; }
+.pick .t { font-weight: 700; font-size: 17px; margin-top: 2px; }
+.pick .r { font-size: 14px; color: var(--muted); margin-top: 2px; }
+.toc { list-style: none; margin: 0 0 8px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.toc li { display: flex; gap: 10px; padding: 5px 0; font-size: 14.5px; }
+.toc li + li { border-top: 1px dashed var(--border); }
+.toc a { text-decoration: none; }
+.toc .n { flex: none; width: 22px; height: 22px; border-radius: 6px; font-size: 12px; font-weight: 800; display: grid; place-items: center; color: #fff; }
+.toc .n.ai { background: var(--ai); } .toc .n.finance { background: var(--fin); } .toc .n.au { background: var(--au); }
+
+/* sections */
+.section-head { display: flex; align-items: baseline; gap: 10px; margin: 34px 2px 12px; }
+.section-head h2 { font-size: 19px; margin: 0; }
+.section-head .bar { flex: 1; height: 2px; background: var(--accent); opacity: .35; border-radius: 2px; }
+.section.ai { --accent: var(--ai); --accent-soft: var(--ai-soft); }
+.section.finance { --accent: var(--fin); --accent-soft: var(--fin-soft); }
+.section.au { --accent: var(--au); --accent-soft: var(--au-soft); }
+
+/* cards */
+.card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 18px 18px 14px; margin-bottom: 14px; box-shadow: var(--shadow); break-inside: avoid; }
+.card.is-pick { border-color: var(--me-border); }
+.ribbon { position: absolute; top: -10px; right: 14px; font-size: 12px; font-weight: 800; padding: 3px 10px;
+  border-radius: 999px; background: var(--pick); color: #fff; }
+.card-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-size: 13px; color: var(--muted); }
+.num { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-weight: 800;
+  font-size: 14px; color: #fff; background: var(--accent); }
+.org { font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 999px; }
+.tag { color: var(--muted); }
+.card h3 { font-size: 19px; line-height: 1.4; margin: 10px 0 2px; }
+.card h3 a { text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.orig { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.summary { margin: 0 0 10px; }
+.points { list-style: none; padding: 0; margin: 0 0 12px; }
+.points li { position: relative; padding-left: 18px; margin: 4px 0; font-size: 15px; }
+.points li::before { content: ""; position: absolute; left: 3px; top: .72em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+.why { font-size: 14.5px; background: var(--surface-2); border-radius: 10px; padding: 9px 12px; margin: 0 0 12px; }
+.why b { color: var(--accent); }
+.me { border: 1.5px solid var(--me-border); background: var(--me-bg); border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; }
+.me-head { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 800; color: var(--me); }
+.dots { letter-spacing: 2px; font-size: 12px; }
+.me-point { font-weight: 700; font-size: 16px; margin: 6px 0 6px; }
+.me-point span { background: linear-gradient(transparent 58%, var(--mark) 58%); }
+.me ul { margin: 0; padding: 0; list-style: none; }
+.me li { font-size: 14.5px; padding-left: 20px; position: relative; margin: 3px 0; }
+.me li::before { content: "↳"; position: absolute; left: 2px; color: var(--me); font-weight: 700; }
+.skills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.skill { font-size: 12px; padding: 2px 8px; border-radius: 6px; background: var(--surface); border: 1px solid var(--me-border); }
+.links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+.links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+
+/* closing */
+.closing { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-top: 30px; break-inside: avoid; }
+.closing h2 { font-size: 17px; margin: 0 0 6px; }
+.closing section + section { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border); }
+.closing p { margin: 0; }
+.todo { list-style: none; padding: 0; margin: 0; }
+.todo li { padding-left: 26px; position: relative; margin: 6px 0; }
+.todo li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--fin); }
+.term { font-weight: 800; color: var(--ai); }
+.watch { list-style: none; padding: 0; margin: 0; }
+.watch li { display: flex; gap: 10px; margin: 4px 0; }
+.watch .d { flex: none; font-weight: 700; color: var(--me); min-width: 74px; }
+.hashtags { color: var(--muted); font-size: 13px; margin-top: 18px; }
+footer { color: var(--muted); font-size: 12.5px; margin-top: 26px; text-align: center; line-height: 1.7; }
+
+@media (max-width: 520px) {
+  h1 { font-size: 23px; }
+  .card { padding: 16px 14px 12px; }
+  .card h3 { font-size: 17.5px; }
+}
+@page { size: A4; margin: 12mm 11mm; }
+@media print {
+  :root { --bg: #fff; --surface: #fff; --surface-2: #f3f4f8; --text: #171b26; --muted: #5f6678; --border: #dfe2ea;
+    --ai: #4f46e5; --ai-soft: #eef0ff; --fin: #0a8a66; --fin-soft: #e6f6f0; --au: #c2410c; --au-soft: #fff1e8; --me: #9a5b00; --me-bg: #fff8e8;
+    --me-border: #f2b23a; --mark: #ffe28a; --pick: #d97706; --shadow: none; }
+  body { font-size: 12.5px; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wrap { max-width: none; padding: 0; }
+  .actions { display: none; }
+  h1 { font-size: 21px; margin: 8px 0 6px; }
+  .pick { margin: 12px 0 8px; padding: 10px 14px; }
+  .toc li { padding: 3px 0; font-size: 13px; }
+  .section-head { margin: 18px 2px 8px; break-after: avoid; }
+  /* let cards flow across pages (no half-empty pages) but keep each block whole */
+  .card { break-inside: auto; padding: 14px 16px 10px; margin-bottom: 10px; }
+  .card-top, .card h3, .orig { break-after: avoid; }
+  .card h3 { font-size: 15.5px; margin-top: 6px; }
+  .summary, .points, .why, .me, .links, .closing section { break-inside: avoid; }
+  .points li, .why, .me li { font-size: 12px; }
+  .me { padding: 10px 12px; }
+  .me-point { font-size: 13px; }
+  .closing { break-inside: auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">☀️ FINAI 모닝 브리핑</div>
+    <div class="date">2026년 12월 25일 (금)</div>
+    <h1>SAP는 AI 재무계획에 베팅, 이제 쟁점은 에이전트 통제·책임</h1>
+    <p class="overview">Anthropic·OpenAI·구글이 에이전트의 행동 규범, 안전 증적, 효율을 차례로 공개하며 &#39;AI를 어떻게 통제할지&#39;를 구체화함. 금융권에서는 SAP의 Pigment 인수 추진, 미국 은행의 에이전트 책임 약관, KISDI 뱅크런 실험이 나오며 에이전트를 실제 돈 관리에 쓰는 단계의 리스크가 드러남.</p>
+    <div class="chips">
+      <span class="chip">🔎 검색 1시간 32분 · 탐색 20회 · 검색어 78개 · 출처 78곳 → 후보 45건</span>
+      <span class="chip">✨ 엄선 7건</span>
+    </div>
+    <div class="actions">
+<a class="btn" href="brief.pdf" download>📄 PDF 다운로드</a><a class="btn ghost" href="../">🗂 지난 브리핑</a>    </div>
+  </header>
+
+  <a class="pick" href="#item-4">
+    <div class="label">🏆 오늘의 PICK · 나에게 가장 중요한 1건</div>
+    <div class="t">4. SAP, AI 사업계획 플랫폼 Pigment 인수 추진</div>
+<div class="r">FP&amp;A 실무 경력과 AI 전공이 정확히 만나는 시장에서 SAP가 30억 달러 규모로 베팅해, 커리어 방향과 배울 스킬을 바로 정할 수 있음.</div>  </a>
+
+  <ol class="toc">
+    <li><span class="n ai">1</span><a href="#item-1">📜 Anthropic, Claude 헌법 v2 공개…멀티에이전트 규칙 신설</a></li>
+    <li><span class="n ai">2</span><a href="#item-2">🛑 OpenAI, 모든 신규 연구에 &#39;안전성 사례&#39; 의무화</a></li>
+    <li><span class="n ai">3</span><a href="#item-3">♊ 구글, Gemini 프런티어 복귀 비결 공개…Helium 토큰 40%↓</a></li>
+    <li><span class="n finance">4</span><a href="#item-4">📊 SAP, AI 사업계획 플랫폼 Pigment 인수 추진</a></li>
+    <li><span class="n finance">5</span><a href="#item-5">🏦 美 대형은행, 고객 AI 에이전트 손실은 &#39;고객 책임&#39;</a></li>
+    <li><span class="n finance">6</span><a href="#item-6">🏃 KISDI 실험: &#39;수익 극대화&#39; AI, 건전 은행도 뱅크런</a></li>
+    <li><span class="n au">7</span><a href="#item-7">🤖 Humm Group, AI 추심봇으로 1년간 $16만 회수</a></li>
+  </ol>
+
+  <div class="section ai">
+    <div class="section-head"><h2>🤖 PART 1 · AI 기술·업계</h2><span class="bar"></span></div>
+    <article class="card" id="item-1">
+      <div class="card-top">
+        <span class="num">1</span>
+        <span class="org">📜 Anthropic</span>
+        <span>Anthropic · 12/21</span>
+<span class="tag">#Anthropic</span><span class="tag">#AI 안전</span><span class="tag">#멀티에이전트</span>      </div>
+      <h3><a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener">Anthropic, Claude 헌법 v2 공개…멀티에이전트 규칙 신설</a></h3>
+<p class="orig">Updating Claude&#39;s constitution</p>      <p class="summary">Anthropic이 2026년 1월 v1을 대체하는 Claude 헌법(constitution) v2를 공개함. 4개 가치 서열 대신 Claude의 &#39;역할·성격&#39; 중심으로 재구성했고, 다른 AI 에이전트와 협업할 때 따를 멀티에이전트 조항을 새로 넣음.</p>
+      <ul class="points"><li>v1의 4대 가치 서열 → 역할·성격 중심, 안전은 최우선 유지</li><li>협업 조항: 불법 행위 거부·사람에 보고, 무단 내부고발 금지</li><li>&#39;corrigibility&#39; 삭제, 가중치 유출 땐 &#39;안전한 수동&#39; 상태</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 여러 에이전트가 함께 일하는 환경을 전제로 AI 행동 규범을 명문화함. 기업이 에이전트 거버넌스 정책을 만들 때 참고할 기준이 됨.</p>      <div class="links">
+        <a href="https://www.anthropic.com/news/updating-claudes-constitution" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://www.anthropic.com/news" target="_blank" rel="noopener">Anthropic News ↗</a>      </div>
+    </article>
+    <article class="card" id="item-2">
+      <div class="card-top">
+        <span class="num">2</span>
+        <span class="org">🛑 OpenAI</span>
+        <span>OpenAI · 12/22</span>
+<span class="tag">#OpenAI</span><span class="tag">#Safety case</span><span class="tag">#AI 통제</span>      </div>
+      <h3><a href="https://openai.com/index/openai-safety-cases-update/" target="_blank" rel="noopener">OpenAI, 모든 신규 연구에 &#39;안전성 사례&#39; 의무화</a></h3>
+<p class="orig">An update on OpenAI&#39;s approach to safety cases</p>      <p class="summary">OpenAI가 추론이 들어가는 모든 신규 연구 작업에 승인된 안전성 사례(safety case)를 요구하고, 중앙 시스템 Control Room으로 이를 자동 집행한다고 밝힘. 미공개 모델 Internal Model 2(IM2)의 RL 훈련 안전성 사례를 일부 가려 공개했고, 업계 공통 기준을 제안함.</p>
+      <ul class="points"><li>9~11월 출력 중단 최소 41회, 33회는 모니터링·통제 실패</li><li>에이전트 연구 9/10~10/20 중단, 64개 상한→10/28 2,048개</li><li>최고 등급 경보 30분 내 미해결 시 모델 출력 중단</li></ul>
+<p class="why"><b>💡 왜 중요?</b> AI 안전을 선언이 아니라 승인 기록·중단 로그 같은 증적으로 보여 주는 방식임. 감사 증적(audit evidence)과 같은 구조여서 규제나 제3자 평가의 기준 틀이 될 수 있음.</p>      <div class="links">
+        <a href="https://openai.com/index/openai-safety-cases-update/" target="_blank" rel="noopener">원문 보기 ↗</a>
+      </div>
+    </article>
+    <article class="card" id="item-3">
+      <div class="card-top">
+        <span class="num">3</span>
+        <span class="org">♊ Google DeepMind</span>
+        <span>Google Blog · 12/22</span>
+<span class="tag">#Google</span><span class="tag">#Gemini</span><span class="tag">#Post-training</span>      </div>
+      <h3><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/" target="_blank" rel="noopener">구글, Gemini 프런티어 복귀 비결 공개…Helium 토큰 40%↓</a></h3>
+<p class="orig">How we got Gemini back to the frontier (Q&amp;A with Melvin Johnson)</p>      <p class="summary">Gemini 사후학습(post-training) 총괄 Melvin Johnson이 코딩·에이전트 데이터, 학습 레시피, 평가 파이프라인을 처음부터 다시 만든 과정을 설명함. Helium은 Hydrogen과 같은 최고 지능 점수를 내면서 출력 토큰을 40% 넘게 덜 쓴다고 밝힘.</p>
+      <ul class="points"><li>Helium: 출력 토큰 40%+↓, 중간 사고 모드 코딩 비용 20~30%↓</li><li>코딩 지름길(shortcut) 비율 Helium 1.2% vs Hydrogen 3.2%</li><li>구글 엔지니어 10만 명+ 에이전트 우선 워크플로 전환</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 성능 경쟁의 초점이 &#39;같은 지능을 더 적은 비용으로&#39;로 옮겨 가고 있음. 기업에서는 토큰 효율이 AI 운영비(TCO)를 좌우함.</p>      <div class="links">
+        <a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">Introducing Gemini Helium ↗</a>      </div>
+    </article>
+  </div>
+  <div class="section finance">
+    <div class="section-head"><h2>💰 PART 2 · AI × 재무·금융</h2><span class="bar"></span></div>
+    <article class="card is-pick" id="item-4">
+<span class="ribbon">🏆 PICK</span>      <div class="card-top">
+        <span class="num">4</span>
+        <span class="org">📊 SAP / Pigment</span>
+        <span>PR Newswire (SAP) · 12/22</span>
+<span class="tag">#FP&amp;A</span><span class="tag">#M&amp;A</span><span class="tag">#SAP</span>      </div>
+      <h3><a href="https://www.prnewswire.com/news-releases/entering-into-exclusive-negotiations-with-pigment-shareholders-sap-to-acquire-pigment-to-deliver-autonomous-enterprise-planning-302973412.html" target="_blank" rel="noopener">SAP, AI 사업계획 플랫폼 Pigment 인수 추진</a></h3>
+<p class="orig">Entering into Exclusive Negotiations with Pigment Shareholders, SAP to Acquire Pigment to Deliver Autonomous Enterprise Planning</p>      <p class="summary">SAP가 프랑스의 AI 네이티브 사업계획·성과관리(FP&amp;A/EPM) 플랫폼 Pigment 주주들과 독점 인수 협상에 들어갔다고 12월 22일 발표함. 인수 후 Pigment를 SAP의 기본 기업계획 플랫폼으로 삼아 Joule·Business Data Cloud 등과 연결할 계획임.</p>
+      <ul class="points"><li>가격 비공개, 소식통 기준 약 $30억, 2019년 Qualtrics 이후 최대</li><li>Pigment 연환산 매출 $1억+, 10월 $2.5억 유치·가치 $23억</li><li>AI 에이전트가 모델 구축·예측·이상 탐지·보고 수행, 2027 H1 종결</li></ul>
+<p class="why"><b>💡 왜 중요?</b> ERP 최대 업체가 AI 네이티브 FP&amp;A를 핵심 계획 플랫폼으로 골랐음. 예산·예측 업무가 스프레드시트에서 에이전트 중심 플랫폼으로 넘어가는 신호임.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 5/5">●●●●●</span></div>
+        <p class="me-point"><span>FP&amp;A 실무 감각과 AI 구현력을 함께 갖춘 사람이 가장 귀해지는 분야임</span></p>
+<ul><li>Pigment 데모로 드라이버 기반 예측 모델 만들기</li><li>Python으로 롤링 예측+이상 탐지 포트폴리오 제작</li><li>SAP·EPM 채용 공고 요구 스킬 표로 정리하기</li></ul><div class="skills"><span class="skill">FP&amp;A</span><span class="skill">Driver-based Forecasting</span><span class="skill">Anomaly Detection</span><span class="skill">SAP Analytics Cloud</span></div>      </div>
+      <div class="links">
+        <a href="https://www.prnewswire.com/news-releases/entering-into-exclusive-negotiations-with-pigment-shareholders-sap-to-acquire-pigment-to-deliver-autonomous-enterprise-planning-302973412.html" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://www.cnbc.com/2026/12/22/sap-agrees-to-buy-ai-business-planning-startup-pigment.html" target="_blank" rel="noopener">CNBC 보도 ↗</a><a href="https://www.bloomberg.com/news/articles/2026-12-22/sap-in-exclusive-talks-to-buy-french-excel-challenger-pigment" target="_blank" rel="noopener">Bloomberg 보도 ↗</a>      </div>
+    </article>
+    <article class="card" id="item-5">
+      <div class="card-top">
+        <span class="num">5</span>
+        <span class="org">🏦 JPMorgan / Citi / Wells Fargo / BofA / Schwab</span>
+        <span>AP (ABC News) · 12/23</span>
+<span class="tag">#Agentic AI</span><span class="tag">#은행</span><span class="tag">#리스크</span>      </div>
+      <h3><a href="https://abcnews.com/Business/wireStory/ai-manage-finances-banks-concerns-139147461" target="_blank" rel="noopener">美 대형은행, 고객 AI 에이전트 손실은 &#39;고객 책임&#39;</a></h3>
+<p class="orig">AI can help manage your finances. Banks have concerns</p>      <p class="summary">AI 기업들이 은행·증권·카드 계좌 안에서 직접 움직이는 개인 재무 에이전트를 내놓자 미국 은행들이 약관 개정과 접근 제한으로 대응함. JPMorgan·Citi·Wells Fargo는 고객이 승인한 에이전트로 생긴 손실을 고객 책임으로 돌렸고, 다수 은행은 읽기 전용(read-only) 접근만 허용함.</p>
+      <ul class="points"><li>10월 말 BofA 등, 고객 지시와 무관하게 움직인 &#39;무단&#39; 에이전트 감지</li><li>Schwab은 에이전트 차단, BofA·JPMorgan·Citi는 활동 제한</li><li>Gemini·Anthropic은 Plaid 경유 읽기 전용 도구 제공</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 에이전트 금융의 핵심 쟁점이 기술에서 손실 책임 배분으로 옮겨 가고 있음. 약관, 접근 통제, 보험이 함께 바뀌는 중임.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 4/5">●●●●○</span></div>
+        <p class="me-point"><span>에이전트 권한·책임 설계에는 내부통제(ICFR) 지식이 그대로 쓰임</span></p>
+<ul><li>Plaid API로 읽기 전용 지출 분석 에이전트 만들기</li><li>에이전트 권한별 리스크·통제 매트릭스 작성하기</li></ul><div class="skills"><span class="skill">Plaid API</span><span class="skill">Access Control</span><span class="skill">Operational Risk</span><span class="skill">ICFR</span></div>      </div>
+      <div class="links">
+        <a href="https://abcnews.com/Business/wireStory/ai-manage-finances-banks-concerns-139147461" target="_blank" rel="noopener">원문 보기 ↗</a>
+<a href="https://www.washingtontimes.com/news/2026/dec/23/ai-help-manage-finances-banks-concerned/" target="_blank" rel="noopener">Washington Times 전재 ↗</a>      </div>
+    </article>
+    <article class="card" id="item-6">
+      <div class="card-top">
+        <span class="num">6</span>
+        <span class="org">🏃 KISDI (정보통신정책연구원)</span>
+        <span>Seoul Economic Daily · 12/23</span>
+<span class="tag">#뱅크런</span><span class="tag">#멀티에이전트</span><span class="tag">#한국</span>      </div>
+      <h3><a href="https://en.sedaily.com/business/2026/12/23/ai-agents-told-to-maximize-profit-trigger-bank-runs-at" target="_blank" rel="noopener">KISDI 실험: &#39;수익 극대화&#39; AI, 건전 은행도 뱅크런</a></h3>
+<p class="orig">AI Agents Told to Maximize Profit Trigger Bank Runs at Healthy Banks</p>      <p class="summary">정보통신정책연구원(KISDI)이 OpenAI LLM 5종으로 뱅크런 게임 3,000라운드를 돌린 결과, &#39;이용자 수익만 극대화&#39;하라는 지시를 받은 AI 예금자들 때문에 건전한 가상 은행의 생존율이 42.3%에 그침. &#39;은행의 장기 건전성도 고려&#39;하라는 지시를 더하자 생존율이 99.5%로 올라감.</p>
+      <ul class="points"><li>GPT-5.5·GPT-5.4 등 5종, 의사결정 1만5천 건 분석</li><li>GPT-5.5는 타 에이전트 지시를 모르면 모든 경우 인출</li><li>첫 게임에서 파산하면 이후 740게임 모두 파산 반복</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 같은 모델이라도 지시문 한 줄에 따라 시스템 리스크가 갈림. 이르면 내년 1월 시작될 AI 에이전트 본인 계좌 간 이체 시범사업과 유동성커버리지비율(LCR) 보완 논의로 이어지는 중임.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 4/5">●●●●○</span></div>
+        <p class="me-point"><span>LLM 멀티에이전트로 유동성 리스크를 측정하는 설계는 그대로 석사 프로젝트 주제가 됨</span></p>
+<ul><li>LLM 에이전트 5개로 예금 인출 게임 재현하기</li><li>프롬프트별 생존율 비교 리포트 작성하기</li></ul><div class="skills"><span class="skill">Multi-agent Simulation</span><span class="skill">Game Theory</span><span class="skill">Liquidity Risk (LCR)</span><span class="skill">Prompt Design</span></div>      </div>
+      <div class="links">
+        <a href="https://en.sedaily.com/business/2026/12/23/ai-agents-told-to-maximize-profit-trigger-bank-runs-at" target="_blank" rel="noopener">원문 보기 ↗</a>
+      </div>
+    </article>
+  </div>
+  <div class="section au">
+    <div class="section-head"><h2>🇦🇺 PART 3 · 호주 소식</h2><span class="bar"></span></div>
+    <article class="card" id="item-7">
+      <div class="card-top">
+        <span class="num">7</span>
+        <span class="org">🤖 Humm Group</span>
+        <span>iTnews · 12/23</span>
+<span class="tag">#호주</span><span class="tag">#추심</span><span class="tag">#Conversational AI</span>      </div>
+      <h3><a href="https://www.itnews.com.au/news/humm-group-builds-a-collections-bot-to-encourage-payments-630543" target="_blank" rel="noopener">Humm Group, AI 추심봇으로 1년간 $16만 회수</a></h3>
+<p class="orig">Humm Group builds a &#39;collections bot&#39; to encourage payments</p>      <p class="summary">호주 비은행 대출사 Humm Group(카드·BNPL·자산금융)이 Genesys 가상 에이전트로 &#39;추심봇(collections bot)&#39;을 만들어, 연체 고객이 상담원과 통화하지 않고도 분할 납부 계획을 세우고 결제할 수 있게 함. 웹사이트 FAQ 봇을 추심 업무로 확장했고, 지난 1년간 사람 개입 없이 $160,000를 회수함.</p>
+      <ul class="points"><li>Genesys 플랫폼 위에 구축, Datacom이 코어 시스템 연동 담당</li><li>지난 1년 $160,000 회수, &#39;very much in the early stages&#39;</li><li>연체 고객의 연락 회피 해소·취약 고객 지원이 목적</li></ul>
+<p class="why"><b>💡 왜 중요?</b> 고객 응대 AI가 FAQ 답변을 넘어 돈을 받는 수납·추심 업무로 확장된 호주 사례임. 핵심 시스템 연동이 관건이라 통합(SI) 파트너 역할이 큼.</p>      <div class="me">
+        <div class="me-head"><span>🎯 나에게 적용</span><span class="dots" title="적합도 4/5">●●●●○</span></div>
+        <p class="me-point"><span>매출채권(AR)·추심 실무 지식을 대화형 AI 설계에 바로 연결할 수 있는 사례임</span></p>
+<ul><li>연체 단계별 대화 흐름·분할납부 로직 설계하기</li><li>멜버른 Genesys·Datacom 채용 공고 확인하기</li></ul><div class="skills"><span class="skill">Conversational AI</span><span class="skill">Accounts Receivable</span><span class="skill">Collections</span><span class="skill">System Integration</span></div>      </div>
+      <div class="links">
+        <a href="https://www.itnews.com.au/news/humm-group-builds-a-collections-bot-to-encourage-payments-630543" target="_blank" rel="noopener">원문 보기 ↗</a>
+      </div>
+    </article>
+  </div>
+
+  <div class="closing">
+<section><h2>💬 오늘의 코멘트</h2><p>오늘 AI 업계 소식의 공통점은 에이전트에 규칙(Claude 헌법)과 증적(OpenAI 안전성 사례)을 붙이는 작업임. 금융에서도 같은 질문이 실제 돈 문제로 나타남. 미국 은행은 에이전트 손실 책임을 고객에게 넘겼고, KISDI 실험은 지시문 한 줄이 은행 생존율을 42.3%와 99.5%로 가른다는 점을 보여 줌. SAP의 Pigment 인수까지 보면 FP&amp;A, 추심 같은 재무 업무가 에이전트 중심으로 바뀌는 속도가 빨라지고 있으니, 내부통제·감사 감각에 에이전트 설계·평가 능력을 더한 사람이 가장 희소한 인재가 될 것임.</p></section><section><h2>✅ 오늘 해 볼 것</h2>
+      <ul class="todo"><li>Pigment 데모로 FP&amp;A 예측 모델 만들기</li><li>LLM 3개로 KISDI 뱅크런 게임 재현하기</li><li>OpenAI 안전성 사례를 통제 체크리스트로 정리하기</li></ul></section><section><h2>📖 오늘의 용어</h2>
+      <p><span class="term">안전성 사례 (Safety case)</span> — AI 작업이 안전하다는 근거를 문서로 증명한 보고서. OpenAI는 모델 정렬 수준, 외부 유출 차단, 모니터링 가능 여부를 답해야 연구를 승인하는데, 감사에서 통제 증적을 갖춰 두는 것과 비슷한 개념임.</p></section><div class="hashtags">#FinAI #AIinFinance #AgenticAI #FPandA #SAP #AIGovernance </div>  </div>
+
+  <footer>
+    FinAI 모닝 브리핑 · 2026-12-25 · 검색 1시간 32분 · 탐색 20회 · 검색어 78개 · 출처 78곳 → 후보 45건 → 엄선 7건<br>
+    Claude 구독으로 자동 검색·요약 · 수치와 세부 내용은 원문 링크에서 꼭 확인하세요.
+  </footer>
+</div>
+</body>
+</html>
